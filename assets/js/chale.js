@@ -267,7 +267,7 @@
         AC.reveals();
         // vídeos do Instagram marcados para este chalé
         AC.getJSON("/content/reels.json").then(function (d) {
-          var mine = (d.itens || []).filter(function (i) { return i.chale === slug; });
+          var mine = (d.itens || []).filter(function (i) { return i.chale === slug || i.chale === "todos"; });
           var html = mine.map(AC.igEmbed).join("");
           if (!html) return;
           $("#stay-reels-list").innerHTML = html;
