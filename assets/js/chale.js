@@ -129,7 +129,8 @@
 
   /* ---------- galeria + lightbox ---------- */
   function gallery(c) {
-    var box = $("#gallery"), imgs = (c.galeria || []).filter(function (g) { return AC.safeUrl(g.src); });
+    var box = $("#gallery"), imgs = (c.galeria || []).filter(function (g) { return AC.safeUrl(g.src); })
+      .map(function (g) { return { src: AC.safeUrl(g.src), alt: g.alt }; });
     if (!imgs.length) {
       box.outerHTML = '<div class="gallery-empty">As fotos do ' + esc(c.nome) + ' chegam em breve. Enquanto isso, peça mais imagens ao anfitrião pelo WhatsApp.</div>';
       return;
@@ -158,7 +159,7 @@
   /* ---------- montagem da página ---------- */
   function render(c, cfg, all) {
     var hero = $("#stay-hero-bg");
-    if (AC.safeUrl(c.imagemCapa)) { hero.src = c.imagemCapa; hero.alt = c.nome + " — hospedagem em meio à mata em Canela, Serra Gaúcha"; }
+    if (AC.safeUrl(c.imagemCapa)) { hero.src = AC.safeUrl(c.imagemCapa); hero.alt = c.nome + " — hospedagem em meio à mata em Canela, Serra Gaúcha"; }
     $("#stay-placa").outerHTML = AC.placa(c);
     $("#stay-chamada").textContent = c.chamada || "";
     $("#stay-desc").innerHTML = (c.descricao || []).map(function (p) { return "<p>" + esc(p) + "</p>"; }).join("");
