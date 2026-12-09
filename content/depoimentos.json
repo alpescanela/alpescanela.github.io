@@ -1,62 +1,118 @@
 {
-  "resumos": [
-    {
-      "chale": "Loft White",
-      "origem": "Airbnb",
-      "nota": "4,96",
-      "total": 75,
-      "selos": ["Preferido dos hóspedes", "Anfitrião Superhost", "Nota 5,0 em limpeza, check-in, comunicação, localização e custo-benefício"],
-      "link": "https://www.airbnb.com.br/rooms/923655753890053999"
-    }
-  ],
-  "itens": [
-    {
-      "nome": "Evelyn",
-      "texto": "Foi uma das melhores experiências que já tive até o momento, amei muito o lugar! É aconchegante, barulho da natureza que acalma e vale cada centavo investido neste lugar. Apenas reservem sua estadia que vocês não vão se arrepender. Não dá vontade de ir embora!",
-      "nota": 5,
-      "chale": "Loft White",
-      "origem": "Airbnb",
-      "data": "novembro de 2026"
-    },
-    {
-      "nome": "Gustavo",
-      "texto": "Desde o primeiro momento eu e minha namorada amamos o local. O ambiente é muito aconchegante e estava tudo bem limpo e organizado. Uma experiência que vai ficar sempre marcada nas nossas memórias.",
-      "nota": 5,
-      "chale": "Loft White",
-      "origem": "Airbnb",
-      "data": "outubro de 2026"
-    },
-    {
-      "nome": "Valmir",
-      "texto": "Muito top. Tinha cozinha completa. Em meio à natureza, bairro nobre, o anfitrião é muito solícito, quando precisei me ajudou sem demora. Super recomendo.",
-      "nota": 5,
-      "chale": "Loft White",
-      "origem": "Airbnb",
-      "data": "agosto de 2026"
-    },
-    {
-      "nome": "Elita",
-      "texto": "Excelente local, um sonho realizado.",
-      "nota": 5,
-      "chale": "Loft White",
-      "origem": "Airbnb",
-      "data": "novembro de 2026"
-    },
-    {
-      "nome": "Sibelle",
-      "texto": "Experiência incrível, tudo conforme o anúncio.",
-      "nota": 5,
-      "chale": "Loft White",
-      "origem": "Airbnb",
-      "data": "outubro de 2026"
-    },
-    {
-      "nome": "Gaston",
-      "texto": "Recomendo! Nossa estadia foi bem agradável.",
-      "nota": 5,
-      "chale": "Loft White",
-      "origem": "Airbnb",
-      "data": "outubro de 2026"
-    }
-  ]
+    "resumos":  [
+                    {
+                        "chale":  "Loft White",
+                        "origem":  "Airbnb",
+                        "nota":  "4,96",
+                        "total":  75,
+                        "selos":  [
+                                      "Preferido dos hóspedes",
+                                      "Anfitrião Superhost",
+                                      "Nota 5,0 em limpeza, check-in, comunicação, localização e custo-benefício"
+                                  ],
+                        "link":  "https://www.airbnb.com.br/rooms/923655753890053999"
+                    },
+                    {
+                        "chale":  "Loft Wood",
+                        "origem":  "Airbnb",
+                        "nota":  "4,97",
+                        "total":  30,
+                        "selos":  [
+                                      "Preferido dos hóspedes",
+                                      "Anfitrião Superhost",
+                                      "Nota 5,0 em limpeza, check-in e comunicação"
+                                  ],
+                        "link":  "https://www.airbnb.com.br/rooms/1560741986847395871"
+                    }
+                ],
+    "itens":  [
+                  {
+                      "nome":  "Letícia",
+                      "texto":  "Foi uma das melhores estadias em Airbnb que já tive! Desde o check-in até a hora de ir embora, foi tudo perfeito. O chalé é simplesmente maravilhoso: muito bem organizado, limpo e extremamente confortável. O lugar é mágico! Estamos em meio à natureza, com muita tranquilidade e privacidade, mas a apenas 5 minutos de carro do centro. Temos a sensação de estar isolados, mas estamos pertinho de tudo.",
+                      "nota":  5,
+                      "chale":  "Loft Wood",
+                      "origem":  "Airbnb",
+                      "data":  "dezembro de 2026"
+                  },
+                  {
+                      "nome":  "Evelyn",
+                      "texto":  "Foi uma das melhores experiências que já tive até o momento, amei muito o lugar! É aconchegante, barulho da natureza que acalma e vale cada centavo investido neste lugar. Apenas reservem sua estadia que vocês não vão se arrepender. Não dá vontade de ir embora!",
+                      "nota":  5,
+                      "chale":  "Loft White",
+                      "origem":  "Airbnb",
+                      "data":  "novembro de 2026"
+                  },
+                  {
+                      "nome":  "Manu",
+                      "texto":  "Ótimo anfitrião, instruções claras, check-in flexível, deu dicas locais e respondeu rápido. A hospedagem é extremamente incrível: cobertores e aquecedor para deixar o ambiente quentinho, tudo muito limpo e, apesar de ser próximo ao centro, a calmaria e a beleza da natureza deixam tudo mais especial. À noite, rodeado de árvores, fica tudo uma graça com as luzes externas. Pegamos uma chuvinha e era a coisa mais linda de se ver. Certamente voltaria e indicaria!",
+                      "nota":  5,
+                      "chale":  "Loft Wood",
+                      "origem":  "Airbnb",
+                      "data":  "setembro de 2026"
+                  },
+                  {
+                      "nome":  "Gustavo",
+                      "texto":  "Desde o primeiro momento eu e minha namorada amamos o local. O ambiente é muito aconchegante e estava tudo bem limpo e organizado. Uma experiência que vai ficar sempre marcada nas nossas memórias.",
+                      "nota":  5,
+                      "chale":  "Loft White",
+                      "origem":  "Airbnb",
+                      "data":  "outubro de 2026"
+                  },
+                  {
+                      "nome":  "Lilian",
+                      "texto":  "Tivemos uma excelente estadia de dois dias! O espaço é exatamente como nas fotos, muito limpo, aconchegante e bem localizado. A comunicação com o anfitrião foi rápida e tranquila do início ao fim. Recomendamos muito!",
+                      "nota":  5,
+                      "chale":  "Loft Wood",
+                      "origem":  "Airbnb",
+                      "data":  "novembro de 2026"
+                  },
+                  {
+                      "nome":  "Valmir",
+                      "texto":  "Muito top. Tinha cozinha completa. Em meio à natureza, bairro nobre, o anfitrião é muito solícito, quando precisei me ajudou sem demora. Super recomendo.",
+                      "nota":  5,
+                      "chale":  "Loft White",
+                      "origem":  "Airbnb",
+                      "data":  "agosto de 2026"
+                  },
+                  {
+                      "nome":  "Kelly",
+                      "texto":  "Amei meu fim de semana: casa limpa, lugar tranquilo e perto do centro. Valeu super a pena.",
+                      "nota":  5,
+                      "chale":  "Loft Wood",
+                      "origem":  "Airbnb",
+                      "data":  "novembro de 2026"
+                  },
+                  {
+                      "nome":  "Elita",
+                      "texto":  "Excelente local, um sonho realizado.",
+                      "nota":  5,
+                      "chale":  "Loft White",
+                      "origem":  "Airbnb",
+                      "data":  "novembro de 2026"
+                  },
+                  {
+                      "nome":  "Sibelle",
+                      "texto":  "Experiência incrível, tudo conforme o anúncio.",
+                      "nota":  5,
+                      "chale":  "Loft White",
+                      "origem":  "Airbnb",
+                      "data":  "outubro de 2026"
+                  },
+                  {
+                      "nome":  "João Victor",
+                      "texto":  "Muito boa estadia!",
+                      "nota":  5,
+                      "chale":  "Loft Wood",
+                      "origem":  "Airbnb",
+                      "data":  "outubro de 2026"
+                  },
+                  {
+                      "nome":  "Gaston",
+                      "texto":  "Recomendo! Nossa estadia foi bem agradável.",
+                      "nota":  5,
+                      "chale":  "Loft White",
+                      "origem":  "Airbnb",
+                      "data":  "outubro de 2026"
+                  }
+              ]
 }

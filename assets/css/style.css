@@ -620,7 +620,7 @@ dialog.picker::backdrop { background: rgba(18, 26, 20, .6); backdrop-filter: blu
 
 /* nota geral das avaliações */
 .reviews-summary { display: flex; flex-wrap: wrap; justify-content: center; gap: 24px; margin-top: clamp(28px, 4vw, 48px); }
-.rating { display: flex; align-items: center; gap: clamp(18px, 3vw, 32px); padding: 22px clamp(22px, 4vw, 40px); border: 1px solid rgba(0,0,0,.1); border-radius: 18px; background: rgba(255,255,255,.55); max-width: 720px; }
+.rating { display: flex; align-items: center; gap: clamp(18px, 3vw, 32px); padding: 22px clamp(22px, 4vw, 40px); border: 1px solid rgba(0,0,0,.1); border-radius: 18px; background: rgba(255,255,255,.55); flex: 1 1 440px; max-width: 580px; }
 .rating__score { font-family: var(--serif); font-size: clamp(3rem, 7vw, 4.4rem); line-height: 1; color: var(--forest); white-space: nowrap; }
 .rating__star { color: var(--wood); font-size: .55em; vertical-align: .55em; margin-right: .12em; }
 .rating__info strong { display: block; font-weight: 500; font-size: 1.02rem; }
@@ -629,3 +629,4 @@ dialog.picker::backdrop { background: rgba(18, 26, 20, .6); backdrop-filter: blu
 .rating__info a { font-size: .88rem; color: var(--wood); text-decoration: underline; text-underline-offset: 3px; }
 @media (max-width: 520px) { .rating { flex-direction: column; text-align: center; } .rating__info ul { justify-content: center; } }
 #facts a { color: inherit; text-decoration: underline; text-underline-offset: 3px; }
+.review--long blockquote { font-size: 1.15rem; line-height: 1.5; }

@@ -265,7 +265,7 @@
     box.innerHTML = it.map(function (d) {
       var n = Math.max(0, Math.min(5, Math.round(Number(d.nota) || 0)));
       var foto = safeUrl(d.foto);
-      return '<figure class="review reveal">' + (n ? '<div class="stars" aria-label="Nota ' + n + ' de 5">' + "★★★★★".slice(0, n) + "</div>" : "") +
+      return '<figure class="review reveal' + (String(d.texto).length > 220 ? " review--long" : "") + '">' + (n ? '<div class="stars" aria-label="Nota ' + n + ' de 5">' + "★★★★★".slice(0, n) + "</div>" : "") +
         "<blockquote>“" + esc(d.texto) + "”</blockquote><figcaption>" +
         (foto ? '<img src="' + esc(foto) + '" alt="" loading="lazy">' : "") +
         "<span>" + esc(d.nome) + (d.chale ? " · " + esc(d.chale) : "") + (d.origem ? " · " + esc(d.origem) : "") + (d.data ? " · " + esc(d.data) : "") + "</span></figcaption></figure>";
