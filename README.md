@@ -10,6 +10,21 @@ powershell -ExecutionPolicy Bypass -File ferramentas\servidor-local.ps1
 
 Abra http://localhost:8080. No computador, os formulários e a sincronização iCal não funcionam: eles só rodam no site publicado. Os botões de WhatsApp funcionam normalmente.
 
+## Site no ar (GitHub Pages)
+
+- Endereço: https://danielbruzacaferreira-cell.github.io/alpes-canela/
+- Repositório: https://github.com/danielbruzacaferreira-cell/alpes-canela
+
+Para atualizar, salve as alterações e rode:
+
+```powershell
+git add -A; git commit -m "Atualiza o site"; git push
+```
+
+O GitHub publica sozinho em cerca de 1 minuto.
+
+No GitHub Pages, os formulários e a sincronização iCal não funcionam: o formulário oferece o envio pelo WhatsApp. O painel `/admin` também precisa de um provedor de login. Para ter tudo isso, use a Netlify (abaixo).
+
 ## Publicar (Netlify + GitHub)
 
 1. Crie um repositório no GitHub com esta pasta (ex.: `alpes-canela`).
