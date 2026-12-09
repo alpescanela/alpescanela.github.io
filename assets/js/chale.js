@@ -171,11 +171,11 @@
     if (c.suites) facts.push(["Suítes", esc(c.suites)]);
     if (c.camas) facts.push(["Camas", esc(c.camas)]);
     if (c.metragem) facts.push(["Área", esc(c.metragem) + " m²"]);
-    if (yes(c.petFriendly)) facts.push(["Pets", "Aceita pets"]);
+    if (yes(c.petFriendly)) facts.push(["Pets", "Aceita pets" + (c.taxaPet ? "<br><small class='muted'>" + esc(c.taxaPet) + "</small>" : "")]);
     if (no(c.petFriendly)) facts.push(["Pets", "Não aceita pets"]);
     if (yes(c.lareira)) facts.push(["Lareira", "Sim"]);
     var preco = c.preco || {};
-    facts.push(["Valores", preco.aPartirDe ? "A partir de R$ " + esc(preco.aPartirDe) + " / noite" + (preco.observacao ? "<br><small class='muted'>" + esc(preco.observacao) + "</small>" : "") : pend]);
+    facts.push(["Valores", preco.aPartirDe ? "R$ " + esc(preco.aPartirDe) + " a diária" + (preco.observacao ? "<br><small class='muted'>" + esc(preco.observacao) + "</small>" : "") : pend]);
     if (cfg.checkin) facts.push(["Check-in", esc(cfg.checkin)]);
     if (cfg.checkout) facts.push(["Check-out", esc(cfg.checkout)]);
     if (c.minimoNoites) facts.push(["Estadia mínima", esc(c.minimoNoites) + " noites"]);

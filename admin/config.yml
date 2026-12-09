@@ -54,12 +54,13 @@ collections:
           - { name: camas, label: "Camas (ex.: 1 cama queen + 1 sofá-cama)", required: false }
           - { name: metragem, label: "Área (m²)", widget: number, value_type: int, required: false }
           - { name: petFriendly, label: "Aceita pets? (em branco = não informar)", widget: select, required: false, options: [ { label: "Sim", value: "sim" }, { label: "Não", value: "nao" } ] }
+          - { name: taxaPet, label: "Taxa e regras para pets (ex.: R$ 48,90 por noite)", required: false }
           - { name: lareira, label: "Tem lareira? (em branco = não informar)", widget: select, required: false, options: [ { label: "Sim", value: "sim" }, { label: "Não", value: "nao" } ] }
           - name: preco
             label: Preço
             widget: object
             fields:
-              - { name: aPartirDe, label: "A partir de (R$ por noite) — em branco = 'Consulte o anfitrião'", required: false }
+              - { name: aPartirDe, label: "Valor da diária (R$, ex.: 389,00) — em branco = 'Consulte o anfitrião'", required: false }
               - { name: observacao, label: "Observação (ex.: valores para 2 pessoas)", required: false }
           - { name: minimoNoites, label: "Estadia mínima (noites)", widget: number, value_type: int, required: false }
           - { name: destaques, label: "Destaques", widget: list, field: { name: item, label: Destaque } }
@@ -159,7 +160,7 @@ collections:
           - { name: googleMapsLink, label: "Link do Google Maps da propriedade", required: false }
           - { name: googleAvaliacoesLink, label: "Link das avaliações no Google", required: false }
           - { name: airbnbPerfilLink, label: "Link do anúncio/perfil no Airbnb", required: false }
-          - { name: checkin, label: "Horário de check-in (ex.: a partir das 15h)", required: false }
+          - { name: checkin, label: "Check-in (ex.: a partir das 15h ou Flexível, a combinar)", required: false }
           - { name: checkout, label: "Horário de check-out (ex.: até as 11h)", required: false }
           - { name: heroVideo, label: "Vídeo do topo da página inicial (arquivo .mp4, opcional)", widget: file, required: false }
           - { name: heroImagem, label: "Imagem do topo da página inicial", widget: image }

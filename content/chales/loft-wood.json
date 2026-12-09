@@ -14,10 +14,11 @@
   "suites": null,
   "camas": "",
   "metragem": null,
-  "petFriendly": null,
+  "petFriendly": "sim",
+  "taxaPet": "Taxa de R$ 48,90 por noite, com desconto na taxa a partir da 3ª diária.",
   "lareira": null,
-  "preco": { "aPartirDe": null, "observacao": "" },
-  "minimoNoites": null,
+  "preco": { "aPartirDe": "389,00", "observacao": "" },
+  "minimoNoites": 2,
   "destaques": [
     "Paredes de vidro com vista para a mata",
     "Deck privativo entre as árvores",
@@ -26,15 +27,17 @@
   "comodidades": [
     "Paredes de vidro voltadas para a mata",
     "Deck externo com cadeiras",
-    "Ar-condicionado",
+    "Ar-condicionado quente e frio",
+    "Wi-Fi de 1 Gb",
     "Smart TV com Netflix",
+    "Estacionamento",
     "Cozinha equipada: cooktop a gás, micro-ondas, frigobar, liquidificador e chaleira elétrica",
     "Louças, copos e taças",
     "Mesa para refeições",
     "Sofá",
     "Rede suspensa ao lado do deck",
     "Banheiro com box de vidro e espelho iluminado",
-    "Toalhas"
+    "Roupa de cama e toalhas"
   ],
   "imagemCapa": "/assets/img/loft-vidro-entardecer-deck.jpg",
   "galeria": [
