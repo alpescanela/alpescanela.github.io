@@ -183,6 +183,7 @@ collections:
               - { name: url, label: "Link do Reel ou post" }
               - { name: chale, label: "Mostrar também na página do chalé", widget: select, required: false, options: [ { label: "Chalé Family", value: "family" }, { label: "Loft White", value: "loft-white" }, { label: "Loft Wood", value: "loft-wood" }, { label: "Todos os chalés", value: "todos" } ] }
               - { name: legenda, label: "Legenda curta", required: false }
+              - { name: musicaLicenciada, label: "Usa música do Instagram (fica sem som no site)", hint: "Marque se o Reel usa uma música do catálogo do Instagram: fora do app ela fica muda, e o site mostra um botão para ouvir com som no Instagram.", widget: boolean, required: false, default: false }
 
       - name: depoimentos
         label: Avaliações e depoimentos

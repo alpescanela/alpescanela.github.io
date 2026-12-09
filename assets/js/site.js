@@ -246,7 +246,10 @@
     var u = reelUrl(i.url);
     if (!u) return "";
     return '<div class="reel-embed"><blockquote class="instagram-media" data-instgrm-permalink="' + esc(u) + '?utm_source=ig_embed" data-instgrm-version="14" style="background:#fff;border:0;margin:0;max-width:540px;min-width:260px;width:100%">' +
-      '<a href="' + esc(u) + '" target="_blank" rel="noopener">' + esc(i.legenda || "Ver no Instagram") + "</a></blockquote></div>";
+      '<a href="' + esc(u) + '" target="_blank" rel="noopener">' + esc(i.legenda || "Ver no Instagram") + "</a></blockquote>" +
+      // músicas do catálogo do Instagram ficam mudas fora do app: oferece o vídeo com som lá
+      (i.musicaLicenciada ? '<a class="reel-embed__som" href="' + esc(u) + '" target="_blank" rel="noopener">&#128266; Ouvir com som no Instagram</a>' : "") +
+      "</div>";
   }
   function loadIgScript() {
     if (window.instgrm && window.instgrm.Embeds) { window.instgrm.Embeds.process(); return; }
