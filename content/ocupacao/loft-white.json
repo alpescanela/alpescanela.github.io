@@ -1,9 +1,25 @@
 {
   "chale": "loft-white",
-  "sincronizado": false,
+  "sincronizado": true,
   "fontes": {
-    "airbnb": "não configurado",
+    "airbnb": "ok",
     "booking": "não configurado"
   },
-  "bloqueios": []
+  "bloqueios": [
+    {
+      "inicio": "2026-12-11",
+      "fim": "2026-12-16",
+      "origem": "airbnb"
+    },
+    {
+      "inicio": "2026-12-17",
+      "fim": "2026-12-22",
+      "origem": "airbnb"
+    },
+    {
+      "inicio": "2027-01-02",
+      "fim": "2027-01-05",
+      "origem": "airbnb"
+    }
+  ]
 }
