@@ -15,12 +15,12 @@
   function no(v) { return v === false || v === "nao" || v === "false"; }
   var today = (function () { var n = new Date(); return d0(n.getFullYear(), n.getMonth(), n.getDate()); })();
 
-  /* ---------- disponibilidade: sincronizada (iCal) ou informada manualmente ---------- */
+  /* ---------- disponibilidade: reservas diretas (manual) + Airbnb/Booking sincronizados ----------
+     content/ocupacao/<chale>.json é gerado a cada 15 min pelo GitHub Actions
+     (ferramentas/sincronizar-calendarios.mjs). */
   function loadAvailability() {
     var manual = AC.getJSON("/content/disponibilidade/" + slug + ".json").catch(function () { return { bloqueios: [] }; });
-    var synced = fetch((window.AC_ROOT || "") + ".netlify/functions/disponibilidade?chale=" + encodeURIComponent(slug))
-      .then(function (r) { if (!r.ok) throw 0; return r.json(); })
-      .catch(function () { return null; });
+    var synced = AC.getJSON("/content/ocupacao/" + slug + ".json").catch(function () { return null; });
     return Promise.all([manual, synced]).then(function (res) {
       var m = res[0] || {}, s = res[1];
       var ranges = (m.bloqueios || []).slice();

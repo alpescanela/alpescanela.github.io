@@ -103,8 +103,8 @@ collections:
   - name: disponibilidade
     label: Calendários
     description: >-
-      Um calendário por chalé. Cole os links iCal do Airbnb/Booking para sincronizar
-      automaticamente, ou marque manualmente os períodos ocupados.
+      Um calendário por chalé. Marque aqui as reservas diretas (WhatsApp). O Airbnb e o Booking
+      são sincronizados sozinhos a cada 15 minutos; os links deles ficam guardados em segredo no GitHub.
     editor: { preview: false }
     files:
       - name: cal-family
@@ -113,15 +113,9 @@ collections:
         format: json
         fields: &calFields
           - { name: chale, label: chale, widget: hidden }
-          - name: ical
-            label: Sincronização iCal
-            widget: object
-            fields:
-              - { name: airbnb, label: "Link iCal do Airbnb", required: false }
-              - { name: booking, label: "Link iCal do Booking.com", required: false }
-              - { name: outro, label: "Link iCal de outro sistema", required: false }
+
           - name: bloqueios
-            label: Períodos ocupados (manual)
+            label: Reservas diretas e bloqueios (vão também para o Airbnb e o Booking)
             widget: list
             summary: "{{fields.inicio}} → {{fields.fim}}"
             fields:

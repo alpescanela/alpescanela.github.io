@@ -1,0 +1,65 @@
+# Sincroniza os calendários dos chalés com Airbnb e Booking (iCal), nos dois sentidos.
+# Detalhes em ferramentas/sincronizar-calendarios.mjs
+name: Sincronizar calendários
+
+on:
+  schedule:
+    - cron: "*/15 * * * *"   # a cada 15 minutos (o GitHub pode atrasar alguns minutos)
+  workflow_dispatch: {}       # botão "Run workflow" para sincronizar na hora
+  push:
+    branches: [main]
+    paths:
+      - "content/disponibilidade/**"
+      - "ferramentas/sincronizar-calendarios.mjs"
+      - ".github/workflows/calendarios.yml"
+
+permissions:
+  contents: write
+  pages: write
+
+concurrency:
+  group: calendarios
+  cancel-in-progress: false
+
+jobs:
+  sincronizar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Baixar iCals e gerar calendários
+        run: node ferramentas/sincronizar-calendarios.mjs
+        env:
+          ICAL_FAMILY_AIRBNB: ${{ secrets.ICAL_FAMILY_AIRBNB }}
+          ICAL_FAMILY_BOOKING: ${{ secrets.ICAL_FAMILY_BOOKING }}
+          ICAL_LOFT_WHITE_AIRBNB: ${{ secrets.ICAL_LOFT_WHITE_AIRBNB }}
+          ICAL_LOFT_WHITE_BOOKING: ${{ secrets.ICAL_LOFT_WHITE_BOOKING }}
+          ICAL_LOFT_WOOD_AIRBNB: ${{ secrets.ICAL_LOFT_WOOD_AIRBNB }}
+          ICAL_LOFT_WOOD_BOOKING: ${{ secrets.ICAL_LOFT_WOOD_BOOKING }}
+
+      - name: Salvar se algo mudou
+        id: salvar
+        run: |
+          git add content/ocupacao calendario
+          if git diff --cached --quiet; then
+            echo "Nada mudou."
+            echo "mudou=nao" >> "$GITHUB_OUTPUT"
+          else
+            git config user.name "Calendário Alpes Canela"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git commit -m "Calendários sincronizados"
+            git pull --rebase --autostash
+            git push
+            echo "mudou=sim" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Publicar o site
+        if: steps.salvar.outputs.mudou == 'sim'
+        run: gh api -X POST "repos/${{ github.repository }}/pages/builds" || echo "O GitHub Pages vai publicar sozinho."
+        env:
+          GH_TOKEN: ${{ github.token }}

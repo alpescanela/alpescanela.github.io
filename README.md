@@ -8,7 +8,7 @@ Site estático (HTML, CSS e JavaScript, sem etapa de build). Todo o conteúdo ed
 powershell -ExecutionPolicy Bypass -File ferramentas\servidor-local.ps1
 ```
 
-Abra http://localhost:8080. No computador, os formulários e a sincronização iCal não funcionam: eles só rodam no site publicado. Os botões de WhatsApp funcionam normalmente.
+Abra http://localhost:8080. No computador, a sincronização com Airbnb e Booking não roda: ela roda no GitHub. Os botões de WhatsApp funcionam normalmente.
 
 ## Site no ar (GitHub Pages)
 
@@ -23,13 +23,13 @@ git add -A; git commit -m "Atualiza o site"; git push
 
 O GitHub publica sozinho em cerca de 1 minuto.
 
-No GitHub Pages, os formulários e a sincronização iCal não funcionam: o formulário oferece o envio pelo WhatsApp. O painel `/admin` também precisa de um provedor de login. Para ter tudo isso, use a Netlify (abaixo).
+No GitHub Pages, o formulário envia pelo WhatsApp. O painel `/admin` precisa de um provedor de login (Netlify, abaixo). A sincronização de calendários roda no GitHub Actions e funciona em qualquer hospedagem.
 
 ## Publicar (Netlify + GitHub)
 
 1. Crie um repositório no GitHub com esta pasta (ex.: `alpes-canela`).
 2. Em https://app.netlify.com, use **Add new site → Import from Git** e escolha o repositório. Não há comando de build. O `netlify.toml` já configura a pasta publicada e as funções.
-3. Em **Forms**, ative a detecção de formulários e configure o e-mail que recebe as mensagens.
+3. Em **Forms**, ative a detecção de formulários e configure o e-mail que recebe as mensagens. Depois, no painel, mude "Formulário de contato envia por" para Netlify.
 4. Em **Domain management**, conecte o domínio.
 
 ## Painel administrativo (`/admin`)
@@ -45,7 +45,7 @@ Cada alteração salva no painel vira um commit, e a Netlify publica sozinha em 
 
 O que se edita no painel:
 - **Chalés**: fotos, textos, comodidades, capacidade, pets, lareira, preço, estadia mínima, link de reserva, SEO
-- **Calendários**: links iCal (Airbnb, Booking, outro) e períodos ocupados manuais, separados por chalé
+- **Calendários**: reservas diretas e bloqueios, separados por chalé
 - **Contatos e redes**: WhatsApp, Instagram, e-mail, endereço, coordenadas, check-in/out, vídeo do topo
 - **Instagram e Reels**: links de Reels (aparecem com o player oficial do Instagram)
 - **Avaliações**: depoimentos reais, só publicados com autorização marcada
@@ -54,10 +54,31 @@ O que se edita no painel:
 
 ## Calendários
 
-- Cada chalé tem o próprio arquivo, em `content/disponibilidade/<chalé>.json`.
-- **Sincronização automática:** no Airbnb, abra *Calendário → Disponibilidade → Sincronizar calendários → Exportar calendário* e cole o link no painel. No Booking.com, use *Tarifas e disponibilidade → Sincronizar calendários*. A função `netlify/functions/disponibilidade.js` lê esses links a cada visita, com cache de 15 minutos.
-- **Manual:** informe entrada e saída. A noite da saída fica livre.
-- O site nunca confirma reserva sozinho. O visitante envia uma consulta pelo WhatsApp ou pelo formulário.
+O site funciona como central dos calendários. O GitHub Actions (`.github/workflows/calendarios.yml`) roda a cada 15 minutos:
+
+1. Baixa os iCals do Airbnb e do Booking de cada chalé.
+2. Junta com as reservas diretas de `content/disponibilidade/<chalé>.json`.
+3. Grava `content/ocupacao/<chalé>.json`, que o calendário do site lê.
+4. Gera os links para colar nas plataformas.
+
+**Links para colar nas plataformas** (importar calendário):
+
+| Chalé | No Airbnb, importe | No Booking, importe |
+|---|---|---|
+| Chalé Family | https://alpescanela.github.io/calendario/family-para-airbnb.ics | https://alpescanela.github.io/calendario/family-para-booking.ics |
+| Loft White | https://alpescanela.github.io/calendario/loft-white-para-airbnb.ics | https://alpescanela.github.io/calendario/loft-white-para-booking.ics |
+| Loft Wood | https://alpescanela.github.io/calendario/loft-wood-para-airbnb.ics | https://alpescanela.github.io/calendario/loft-wood-para-booking.ics |
+
+O link "para o Airbnb" leva as reservas diretas e as do Booking; o "para o Booking" leva as diretas e as do Airbnb. Cada plataforma nunca recebe de volta as próprias reservas. `calendario/<chalé>.ics` tem tudo junto, para assinar no Google Agenda ou no celular.
+
+**Links das plataformas para o site** (exportar calendário): ficam guardados como Secrets do repositório, porque o repositório é público e quem tem o link vê as reservas. Em GitHub → Settings → Secrets and variables → Actions:
+`ICAL_FAMILY_AIRBNB`, `ICAL_FAMILY_BOOKING`, `ICAL_LOFT_WHITE_AIRBNB`, `ICAL_LOFT_WHITE_BOOKING`, `ICAL_LOFT_WOOD_AIRBNB`, `ICAL_LOFT_WOOD_BOOKING`.
+
+- **Reserva direta (WhatsApp):** informe entrada e saída no painel ou no JSON. A noite da saída fica livre. Ela vai para o site e para as duas plataformas.
+- **Sincronizar na hora:** GitHub → Actions → Sincronizar calendários → Run workflow.
+- **Atraso:** o Airbnb e o Booking leem calendários importados de tempos em tempos (de 30 minutos a algumas horas). Um conflito de datas é raro, mas possível nesse intervalo.
+- Se uma plataforma sair do ar, o site mantém as datas da última leitura boa: uma falha nunca libera datas.
+- O site nunca confirma reserva sozinho. O visitante envia uma consulta pelo WhatsApp.
 
 ## Estrutura
 
@@ -69,7 +90,9 @@ content/                   Conteúdo editável (JSON)
 assets/css, assets/js      Estilo e comportamento
 assets/img                 Fotos e logo (uploads do painel vão para assets/img/uploads)
 admin/                     Painel (Decap CMS)
-netlify/functions/         Sincronização iCal
+.github/workflows/          Sincronização de calendários (GitHub Actions)
+calendario/                iCals gerados para Airbnb e Booking
+content/ocupacao/          Datas ocupadas sincronizadas (geradas)
 ferramentas/               Servidor local e gerador das páginas de chalé
 ```
 
