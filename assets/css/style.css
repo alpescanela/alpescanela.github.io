@@ -382,7 +382,7 @@ p { margin: 0 0 1.1em; }
 
 /* Instagram -------------------------------------------------------------- */
 .insta__head { display: flex; justify-content: space-between; align-items: flex-end; gap: 32px; flex-wrap: wrap; margin-bottom: clamp(40px, 6vw, 72px); }
-.reels { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(260px, 1fr); gap: 18px; overflow-x: auto; scroll-snap-type: x mandatory; padding-bottom: 12px; }
+.reels { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(260px, 1fr); align-items: start; gap: 18px; overflow-x: auto; scroll-snap-type: x mandatory; padding-bottom: 12px; }
 .reels > * { scroll-snap-align: start; }
 .reels .instagram-media { min-width: 260px !important; margin: 0 !important; }
 .reel-tile { position: relative; aspect-ratio: 9 / 16; overflow: hidden; display: block; background: var(--forest-2); }
