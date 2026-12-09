@@ -1,9 +1,15 @@
 {
   "chale": "loft-wood",
-  "sincronizado": false,
+  "sincronizado": true,
   "fontes": {
     "airbnb": "não configurado",
-    "booking": "não configurado"
+    "booking": "ok"
   },
-  "bloqueios": []
+  "bloqueios": [
+    {
+      "inicio": "2026-12-09",
+      "fim": "2026-12-13",
+      "origem": "booking"
+    }
+  ]
 }
