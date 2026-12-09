@@ -1,3 +1,62 @@
 {
-  "itens": []
+  "resumos": [
+    {
+      "chale": "Loft White",
+      "origem": "Airbnb",
+      "nota": "4,96",
+      "total": 75,
+      "selos": ["Preferido dos hóspedes", "Anfitrião Superhost", "Nota 5,0 em limpeza, check-in, comunicação, localização e custo-benefício"],
+      "link": "https://www.airbnb.com.br/rooms/923655753890053999"
+    }
+  ],
+  "itens": [
+    {
+      "nome": "Evelyn",
+      "texto": "Foi uma das melhores experiências que já tive até o momento, amei muito o lugar! É aconchegante, barulho da natureza que acalma e vale cada centavo investido neste lugar. Apenas reservem sua estadia que vocês não vão se arrepender. Não dá vontade de ir embora!",
+      "nota": 5,
+      "chale": "Loft White",
+      "origem": "Airbnb",
+      "data": "novembro de 2026"
+    },
+    {
+      "nome": "Gustavo",
+      "texto": "Desde o primeiro momento eu e minha namorada amamos o local. O ambiente é muito aconchegante e estava tudo bem limpo e organizado. Uma experiência que vai ficar sempre marcada nas nossas memórias.",
+      "nota": 5,
+      "chale": "Loft White",
+      "origem": "Airbnb",
+      "data": "outubro de 2026"
+    },
+    {
+      "nome": "Valmir",
+      "texto": "Muito top. Tinha cozinha completa. Em meio à natureza, bairro nobre, o anfitrião é muito solícito, quando precisei me ajudou sem demora. Super recomendo.",
+      "nota": 5,
+      "chale": "Loft White",
+      "origem": "Airbnb",
+      "data": "agosto de 2026"
+    },
+    {
+      "nome": "Elita",
+      "texto": "Excelente local, um sonho realizado.",
+      "nota": 5,
+      "chale": "Loft White",
+      "origem": "Airbnb",
+      "data": "novembro de 2026"
+    },
+    {
+      "nome": "Sibelle",
+      "texto": "Experiência incrível, tudo conforme o anúncio.",
+      "nota": 5,
+      "chale": "Loft White",
+      "origem": "Airbnb",
+      "data": "outubro de 2026"
+    },
+    {
+      "nome": "Gaston",
+      "texto": "Recomendo! Nossa estadia foi bem agradável.",
+      "nota": 5,
+      "chale": "Loft White",
+      "origem": "Airbnb",
+      "data": "outubro de 2026"
+    }
+  ]
 }

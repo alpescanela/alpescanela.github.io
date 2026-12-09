@@ -237,7 +237,20 @@
   function renderReviews(data, cfg) {
     var box = $("#reviews");
     if (!box) return;
-    var it = (data.itens || []).filter(function (d) { return d.texto && d.nome && d.autorizado !== false; });
+    var sumBox = $("#reviews-summary");
+    var res = (data.resumos || []).filter(function (r) { return r.nota && r.total; });
+    if (sumBox && res.length) {
+      sumBox.innerHTML = res.map(function (r) {
+        var link = safeUrl(r.link);
+        return '<div class="rating"><div class="rating__score"><span class="rating__star" aria-hidden="true">★</span>' + esc(r.nota) + '</div>' +
+          '<div class="rating__info"><strong>' + esc(r.total) + " avaliações no " + esc(r.origem || "") + (r.chale ? " · " + esc(r.chale) : "") + "</strong>" +
+          ((r.selos || []).length ? "<ul>" + r.selos.map(function (s) { return "<li>" + esc(s) + "</li>"; }).join("") + "</ul>" : "") +
+          (link ? '<a href="' + esc(link) + '" target="_blank" rel="noopener">Ver todas as avaliações no ' + esc(r.origem || "anúncio") + " →</a>" : "") +
+          "</div></div>";
+      }).join("");
+      sumBox.hidden = false;
+    }
+    var it =(data.itens || []).filter(function (d) { return d.texto && d.nome && d.autorizado !== false; });
     var empty = $("#reviews-empty");
     if (!it.length) {
       if (empty) {
@@ -255,7 +268,7 @@
       return '<figure class="review reveal">' + (n ? '<div class="stars" aria-label="Nota ' + n + ' de 5">' + "★★★★★".slice(0, n) + "</div>" : "") +
         "<blockquote>“" + esc(d.texto) + "”</blockquote><figcaption>" +
         (foto ? '<img src="' + esc(foto) + '" alt="" loading="lazy">' : "") +
-        "<span>" + esc(d.nome) + (d.chale ? " · " + esc(d.chale) : "") + (d.origem ? " · " + esc(d.origem) : "") + "</span></figcaption></figure>";
+        "<span>" + esc(d.nome) + (d.chale ? " · " + esc(d.chale) : "") + (d.origem ? " · " + esc(d.origem) : "") + (d.data ? " · " + esc(d.data) : "") + "</span></figcaption></figure>";
     }).join("");
     observeNew(box);
   }

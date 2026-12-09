@@ -179,6 +179,12 @@
     if (cfg.checkin) facts.push(["Check-in", esc(cfg.checkin)]);
     if (cfg.checkout) facts.push(["Check-out", esc(cfg.checkout)]);
     if (c.minimoNoites) facts.push(["Estadia mínima", esc(c.minimoNoites) + " noites"]);
+    var av = c.avaliacao || {};
+    if (av.nota && av.total) {
+      var avLink = AC.safeUrl(av.link);
+      var avTxt = "★ " + esc(av.nota) + " · " + esc(av.total) + " avaliações" + (av.origem ? " no " + esc(av.origem) : "");
+      facts.push(["Avaliação", avLink ? '<a href="' + esc(avLink) + '" target="_blank" rel="noopener">' + avTxt + "</a>" : avTxt]);
+    }
     $("#facts").innerHTML = facts.map(function (f) { return "<li><span>" + f[0] + "</span><span>" + f[1] + "</span></li>"; }).join("");
     $("#plot").innerHTML = plot(c) + "<figcaption>" + esc(c.posicaoTexto || "") + "</figcaption>";
 

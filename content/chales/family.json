@@ -19,6 +19,7 @@
   "lareira": "sim",
   "preco": { "aPartirDe": "389,00", "observacao": "Carnaval, Semana Santa (3 dias), férias de julho, Festival de Cinema de Gramado, 20 a 31 de dezembro e feriados prolongados têm valores diferentes, a combinar." },
   "minimoNoites": 2,
+  "avaliacao": { "nota": "", "total": null, "origem": "", "link": "" },
   "destaques": [
     "Duas suítes",
     "Lareira para os dias frios",

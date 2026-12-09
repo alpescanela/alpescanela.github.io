@@ -63,6 +63,15 @@ collections:
               - { name: aPartirDe, label: "Valor da diária (R$, ex.: 389,00) — em branco = 'Consulte o anfitrião'", required: false }
               - { name: observacao, label: "Observação (ex.: valores para 2 pessoas)", required: false }
           - { name: minimoNoites, label: "Estadia mínima (noites)", widget: number, value_type: int, required: false }
+          - name: avaliacao
+            label: "Nota no Airbnb/Booking (aparece na ficha do chalé)"
+            widget: object
+            required: false
+            fields:
+              - { name: nota, label: "Nota (ex.: 4,96)", required: false }
+              - { name: total, label: "Número de avaliações", widget: number, value_type: int, required: false }
+              - { name: origem, label: "Onde (ex.: Airbnb)", required: false }
+              - { name: link, label: "Link do anúncio", required: false }
           - { name: destaques, label: "Destaques", widget: list, field: { name: item, label: Destaque } }
           - { name: comodidades, label: "Comodidades", widget: list, field: { name: item, label: Comodidade } }
           - { name: imagemCapa, label: "Foto de capa", widget: image }
@@ -184,9 +193,21 @@ collections:
         file: content/depoimentos.json
         format: json
         fields:
+          - name: resumos
+            label: Notas gerais (aparecem no topo da seção)
+            widget: list
+            required: false
+            summary: "{{fields.chale}} — {{fields.nota}} no {{fields.origem}}"
+            fields:
+              - { name: chale, label: "Hospedagem", required: false }
+              - { name: origem, label: "Onde (ex.: Airbnb)" }
+              - { name: nota, label: "Nota (ex.: 4,96)" }
+              - { name: total, label: "Número de avaliações", widget: number, value_type: int }
+              - { name: selos, label: "Selos (ex.: Preferido dos hóspedes)", widget: list, required: false }
+              - { name: link, label: "Link para ver todas", required: false }
           - name: itens
             label: Depoimentos
-            hint: "Publique apenas depoimentos reais, com autorização do hóspede."
+            hint: "Publique apenas avaliações reais (copiadas do Airbnb, Google ou enviadas pelo hóspede). Use só o primeiro nome."
             widget: list
             summary: "{{fields.nome}} — {{fields.chale}}"
             fields:
@@ -195,8 +216,9 @@ collections:
               - { name: nota, label: "Nota (1 a 5)", widget: number, value_type: int, min: 1, max: 5, required: false }
               - { name: chale, label: "Hospedagem", widget: select, required: false, options: ["Chalé Family", "Loft White", "Loft Wood"] }
               - { name: origem, label: "Origem (ex.: Google, Airbnb, direto)", required: false }
+              - { name: data, label: "Quando (ex.: outubro de 2026)", required: false }
               - { name: foto, label: "Foto (somente com autorização)", widget: image, required: false }
-              - { name: autorizado, label: "Hóspede autorizou a publicação", widget: boolean, default: false }
+              - { name: autorizado, label: "Mostrar no site", widget: boolean, default: true, required: false }
 
       - name: entorno
         label: Mapa e atrações turísticas
