@@ -15,9 +15,9 @@
   "camas": "",
   "metragem": null,
   "petFriendly": "sim",
-  "taxaPet": "Taxa de R$ 48,90 por noite, com desconto na taxa a partir da 3ª diária.",
+  "taxaPet": "Taxa de R$ 48,90 por noite, isenta a partir de 3 noites.",
   "lareira": "sim",
-  "preco": { "aPartirDe": "389,00", "observacao": "" },
+  "preco": { "aPartirDe": "389,00", "observacao": "Carnaval, Semana Santa (3 dias), férias de julho, Festival de Cinema de Gramado, 20 a 31 de dezembro e feriados prolongados têm valores diferentes, a combinar." },
   "minimoNoites": 2,
   "destaques": [
     "Duas suítes",
