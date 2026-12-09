@@ -84,7 +84,9 @@ function normalizar(lista) {
   return out;
 }
 
-function escICS(s) { return String(s).replace(/[\\;,]/g, (c) => "\\" + c).replace(/\n/g, "\\n"); }
+// O GitHub Pages serve .ics sem charset: o texto vai só em ASCII para nenhuma plataforma mostrar acentos trocados.
+function ascii(s) { return String(s).normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/·/g, "-").replace(/[^\x20-\x7e]/g, ""); }
+function escICS(s) { return ascii(s).replace(/[\\;,]/g, (c) => "\\" + c).replace(/\n/g, "\\n"); }
 
 function gerarICS(slug, nomeCal, periodos) {
   const L = [
@@ -94,7 +96,7 @@ function gerarICS(slug, nomeCal, periodos) {
   for (const p of periodos) {
     const a = p.inicio.replace(/-/g, ""), b = p.fim.replace(/-/g, "");
     L.push("BEGIN:VEVENT", `UID:${slug}-${a}-${b}@${DOMINIO}`, `DTSTAMP:${a}T000000Z`,
-      `DTSTART;VALUE=DATE:${a}`, `DTEND;VALUE=DATE:${b}`, "SUMMARY:Indisponível (Alpes Canela)",
+      `DTSTART;VALUE=DATE:${a}`, `DTEND;VALUE=DATE:${b}`, "SUMMARY:Indisponivel (Alpes Canela)",
       "TRANSP:OPAQUE", "END:VEVENT");
   }
   L.push("END:VCALENDAR");
