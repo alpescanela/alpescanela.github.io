@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <script>window.AC_ROOT="";</script>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Alpes Canela | Chalés e lofts em Canela RS, em meio à natureza</title>
+  <meta name="description" content="Chalés e lofts em Canela, na Serra Gaúcha, cercados pela mata nativa e perto do centro e de Gramado. No meio do mato, perto de tudo, longe do estresse. Consulte as datas.">
+  <meta name="theme-color" content="#1c261e">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="pt_BR">
+  <meta property="og:site_name" content="Alpes Canela">
+  <meta property="og:title" content="Alpes Canela | Chalés e lofts em Canela RS">
+  <meta property="og:description" content="No meio do mato, perto de tudo, longe do estresse. Hospedagem em meio à natureza na Serra Gaúcha.">
+  <meta property="og:image" content="assets/img/loft-vidro-exterior-anoitecer.jpg">
+  <link rel="icon" type="image/png" href="assets/img/favicon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="">
+  <link rel="stylesheet" href="assets/css/style.css">
+  <link rel="preload" as="image" href="assets/img/loft-vidro-exterior-anoitecer.jpg">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "LodgingBusiness",
+    "name": "Alpes Canela",
+    "slogan": "No meio do mato, perto de tudo, longe do estresse.",
+    "description": "Chalés e lofts em meio à natureza em Canela, na Serra Gaúcha, perto do centro da cidade e de Gramado.",
+    "image": ["/assets/img/loft-vidro-exterior-anoitecer.jpg", "/assets/img/loft-vidro-entardecer-deck.jpg"],
+    "logo": "/assets/img/logo.png",
+    "address": { "@type": "PostalAddress", "addressLocality": "Canela", "addressRegion": "RS", "addressCountry": "BR" },
+    "containsPlace": [
+      { "@type": "Accommodation", "name": "Chalé Family", "url": "/chales/family/" },
+      { "@type": "Accommodation", "name": "Loft White", "url": "/chales/loft-white/" },
+      { "@type": "Accommodation", "name": "Loft Wood", "url": "/chales/loft-wood/" }
+    ]
+  }
+  </script>
+  <script src="assets/js/site.js" defer></script>
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin="" defer></script>
+</head>
+<body>
+<a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
+
+<header class="site-header">
+  <div class="wrap site-header__bar">
+    <a class="brand" href="index.html" aria-label="Alpes Canela — página inicial">
+      <img class="brand__logo" src="assets/img/logo.png" alt="Alpes Canela" width="62" height="52">
+      <span class="brand__word">Alpes Canela<small>Serra Gaúcha</small></span>
+    </a>
+    <button class="menu-toggle" aria-label="Abrir menu" aria-expanded="false" aria-controls="nav"><span></span><span></span></button>
+    <nav class="nav" id="nav" aria-label="Principal">
+      <a href="index.html#chales">Chalés</a>
+      <a href="index.html#experiencia">Experiência</a>
+      <a href="index.html#natureza">Natureza</a>
+      <a href="conheca-canela/index.html">Conheça Canela</a>
+      <a href="index.html#entorno">Localização</a>
+      <a href="index.html#contato">Contato</a>
+      <a class="btn btn--light" href="index.html#chales" data-open-picker>Consultar datas</a>
+    </nav>
+  </div>
+</header>
+
+<main id="conteudo">
+
+  <!-- HOME / PRIMEIRA IMPRESSÃO -->
+  <section class="hero" aria-label="Apresentação">
+    <div class="hero__text">
+      <h1><span class="eyebrow">Chalés e lofts em Canela · Serra Gaúcha</span>Existe um lugar onde o tempo passa <em>mais devagar.</em></h1>
+      <p class="hero__sub">Lofts de vidro e um chalé para a família, cercados pela mata nativa e perto do centro de Canela. No meio do mato, perto de tudo, longe do estresse.</p>
+      <div class="hero__actions">
+        <a class="btn btn--solid" href="#chales">Conheça nossos chalés</a>
+        <a class="btn btn--light" href="#chales" data-open-picker>Consultar disponibilidade</a>
+      </div>
+      <div class="hero__social">
+        <a href="#contato" data-wa=""><svg viewBox="0 0 32 32" fill="currentColor" aria-hidden="true"><path d="M16 3C9.4 3 4 8.4 4 15c0 2.1.6 4.2 1.6 6L4 29l8.2-1.6A12 12 0 1 0 16 3Z"/></svg>WhatsApp</a>
+        <a href="#instagram" data-ig><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/></svg><span data-ig-handle>Instagram</span></a>
+      </div>
+    </div>
+    <div class="hero__media" id="hero-media">
+      <img class="m1" src="assets/img/loft-vidro-exterior-anoitecer.jpg" alt="Loft de vidro iluminado ao anoitecer, cercado por samambaias e árvores cobertas de musgo no Alpes Canela" fetchpriority="high">
+      <img class="m2" src="assets/img/cama-bandeja-cafe-vista-mata.jpg" alt="Bandeja de café sobre a cama com vista para a mata pelas paredes de vidro" loading="lazy">
+    </div>
+    <a class="hero__scroll" href="#manifesto">Role</a>
+  </section>
+
+  <!-- MANIFESTO -->
+  <section class="section manifesto" id="manifesto">
+    <div class="wrap">
+      <span class="eyebrow reveal">Alpes Canela</span>
+      <p class="display reveal">No meio do mato, <em>perto de tudo,</em> longe do estresse.</p>
+      <div class="manifesto__cols">
+        <div class="reveal">
+          <h3 data-n="01">No meio do mato</h3>
+          <p>Árvores cobertas de musgo, samambaias gigantes e o canto dos pássaros ao redor. Nos lofts, as paredes de vidro trazem a mata para dentro, e o verde vira parte da decoração.</p>
+        </div>
+        <div class="reveal">
+          <h3 data-n="02">Perto de tudo</h3>
+          <p>O centro de Canela fica perto, Gramado logo ao lado e os principais parques da Serra a um passeio de distância. Você sai para explorar e volta para o silêncio.</p>
+        </div>
+        <div class="reveal">
+          <h3 data-n="03">Longe do estresse</h3>
+          <p>Hospedagens independentes, cada uma com seu espaço e sua privacidade. Aqui o dia tem outro ritmo: café sem pressa, fim de tarde no deck, noite em volta do fogo.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- NOSSOS CHALÉS -->
+  <section class="section section--sand" id="chales">
+    <div class="wrap">
+      <div class="stays__intro">
+        <div>
+          <span class="eyebrow">Nossas hospedagens</span>
+          <h2>Escolha o seu refúgio<br><em>na Serra Gaúcha.</em></h2>
+        </div>
+        <p class="lead">Três hospedagens, três jeitos de estar na mata. Cada uma tem sua identidade, sua placa e seu próprio calendário.</p>
+      </div>
+      <div id="stays-list" aria-live="polite">
+        <!-- Preenchido a partir de /content/chales/*.json -->
+        <noscript><p><a href="chales/family/index.html">Chalé Family</a> · <a href="chales/loft-white/index.html">Loft White</a> · <a href="chales/loft-wood/index.html">Loft Wood</a></p></noscript>
+      </div>
+    </div>
+  </section>
+
+  <!-- A EXPERIÊNCIA -->
+  <section class="experience" id="experiencia">
+    <div class="experience__grid">
+      <div class="experience__photo">
+        <img src="assets/img/fogo-de-chao-noite.jpg" alt="Hóspedes rindo em volta do fogo de chão à noite, assando marshmallows no Alpes Canela" loading="lazy">
+      </div>
+      <div class="experience__content">
+        <span class="eyebrow reveal">A experiência Alpes Canela</span>
+        <h2 class="reveal">Não é só um lugar para dormir. <em>É um jeito de passar o tempo.</em></h2>
+        <ol class="moments">
+          <li class="reveal"><div><strong>Acordar com os pássaros</strong><span>O despertador é o canto que vem da mata. Ninguém tem pressa para levantar.</span></div></li>
+          <li class="reveal"><div><strong>Contemplar o verde</strong><span>Pelo vidro, a floresta muda de luz ao longo do dia. Você só precisa olhar.</span></div></li>
+          <li class="reveal"><div><strong>Chimarrão ao ar livre</strong><span>A cuia passando de mão em mão no deck, com o ar fresco da Serra.</span></div></li>
+          <li class="reveal"><div><strong>Fogo de chão</strong><span>À noite, a roda em volta do fogo, marshmallow no espeto e conversa sem hora para acabar.</span></div></li>
+          <li class="reveal"><div><strong>Tempo em família</strong><span>Espaço para estar junto e para cada um ter o seu canto.</span></div></li>
+          <li class="reveal"><div><strong>Dias de chuva</strong><span>Quando chove, a mata fica ainda mais verde. Cobertor, um filme e o som da chuva lá fora.</span></div></li>
+          <li class="reveal" id="moment-lareira" hidden><div><strong>O aconchego da lareira</strong><span></span></div></li>
+          <li class="reveal"><div><strong>Observar a natureza</strong><span>Samambaias gigantes, troncos cobertos de musgo e, quem sabe, uma visita inesperada.</span></div></li>
+          <li class="reveal"><div><strong>Privacidade e silêncio</strong><span>Cada hospedagem com seu espaço. Aqui, o silêncio também faz parte da estadia.</span></div></li>
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAUNA E FLORA -->
+  <section class="section" id="natureza">
+    <div class="wrap">
+      <div class="nature__top">
+        <div>
+          <span class="eyebrow reveal">Fauna e flora</span>
+          <h2 class="reveal">A mata não é cenário. <em>É vizinha.</em></h2>
+          <p class="lead reveal" style="margin-top:1.6rem">O Alpes Canela é cercado pela vegetação típica da Serra Gaúcha: árvores altas com troncos cobertos de musgo e liquens, samambaias gigantes e bromélias presas aos galhos. É a natureza que aparece em cada janela e entra na rotina da estadia.</p>
+        </div>
+        <div class="nature__photos reveal">
+          <img src="assets/img/samambaias-xaxim-mata.jpg" alt="Samambaias arborescentes e troncos com musgo na mata nativa da Serra Gaúcha" loading="lazy">
+          <img src="assets/img/mesa-vista-floresta.jpg" alt="Mesa para dois de frente para a floresta com árvores cobertas de musgo" loading="lazy">
+        </div>
+      </div>
+
+      <div class="species">
+        <div class="reveal">
+          <h3>Flora da Serra</h3>
+          <ul>
+            <li>Araucária <i>(Araucaria angustifolia)</i>, a árvore-símbolo da região</li>
+            <li>Xaxim ou samambaiaçu <i>(Dicksonia sellowiana)</i></li>
+            <li>Bromélias e orquídeas que crescem sobre as árvores</li>
+            <li>Musgos e liquens, sinal de ar úmido e limpo</li>
+          </ul>
+        </div>
+        <div class="reveal">
+          <h3>Aves da região</h3>
+          <ul>
+            <li>Sabiá-laranjeira <i>(Turdus rufiventris)</i></li>
+            <li>Gralha-azul <i>(Cyanocorax caeruleus)</i></li>
+            <li>Tucano-de-bico-verde <i>(Ramphastos dicolorus)</i></li>
+            <li>Pica-paus, saíras e beija-flores</li>
+          </ul>
+        </div>
+        <div class="reveal">
+          <h3>Fauna silvestre</h3>
+          <ul>
+            <li>Bugio-ruivo <i>(Alouatta guariba clamitans)</i></li>
+            <li>Serelepe, o esquilo nativo <i>(Guerlinguetus brasiliensis)</i></li>
+            <li>Ouriço-cacheiro e outros mamíferos de hábitos discretos</li>
+          </ul>
+        </div>
+      </div>
+      <p class="note reveal">Estas espécies ocorrem na Serra Gaúcha, mas não são necessariamente vistas no terreno. Os registros feitos aqui no Alpes Canela aparecem abaixo, sempre com foto real.</p>
+
+      <div id="sightings" hidden>
+        <h3 style="margin-top:3rem">Vistos por aqui</h3>
+        <div class="sightings"></div>
+      </div>
+
+      <div class="seasons">
+        <div class="reveal"><h4>Primavera</h4><p>O verde se renova e as hortênsias começam a florir pela região.</p></div>
+        <div class="reveal"><h4>Verão</h4><p>Dias longos, noites frescas e a sombra da mata no auge.</p></div>
+        <div class="reveal"><h4>Outono</h4><p>Luz dourada, manhãs com neblina e as primeiras noites para acender o fogo.</p></div>
+        <div class="reveal"><h4>Inverno</h4><p>Frio de verdade, geada nas manhãs mais frias e o clima perfeito para cobertor e vinho.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONHEÇA CANELA (chamada) -->
+  <section class="band" aria-labelledby="band-title">
+    <img class="band__bg" src="assets/img/serra-mar-de-nuvens.jpg" alt="Mar de nuvens sobre os vales da Serra Gaúcha visto de um mirante" loading="lazy">
+    <div class="wrap">
+      <span class="eyebrow" style="color:#e6c9a8">Conheça Canela</span>
+      <h2 id="band-title">Cascatas, cânions e <em>cafés coloniais.</em></h2>
+      <p>Natureza grandiosa, arquitetura de pedra e madeira, cafés e chocolates, e uma agenda cultural que atravessa o ano. E Gramado fica logo ao lado.</p>
+      <a class="btn btn--light" href="conheca-canela/index.html">Descobrir Canela</a>
+    </div>
+  </section>
+
+  <!-- ENTORNO + MAPA -->
+  <section class="section" id="entorno">
+    <div class="wrap around">
+      <div>
+        <span class="eyebrow reveal">Nosso entorno</span>
+        <h2 class="reveal">Perto de tudo.<br><em>Longe do barulho.</em></h2>
+        <p class="reveal" style="margin-top:1.4rem">Do Alpes Canela você chega fácil ao centro de Canela, a Gramado e aos parques da região. Passeie o dia todo e volte para o silêncio da mata.</p>
+        <p class="note" id="map-hint">O mapa mostra os principais pontos turísticos e serviços da região. Peça ao anfitrião a localização exata da hospedagem.</p>
+        <div class="filters" id="poi-filters" role="group" aria-label="Filtrar pontos do mapa"></div>
+        <ul class="poi-list" id="poi-list"></ul>
+        <p class="muted" style="font-size:.82rem;margin-top:1.2rem">Distâncias aproximadas, em linha reta. O trajeto de carro pode ser maior. Mapa: © colaboradores do OpenStreetMap.</p>
+      </div>
+      <div class="map" id="map" role="region" aria-label="Mapa interativo de Canela e Gramado"></div>
+    </div>
+  </section>
+
+  <!-- INSTAGRAM -->
+  <section class="section section--dark" id="instagram">
+    <div class="wrap">
+      <div class="insta__head">
+        <div>
+          <span class="eyebrow">Instagram</span>
+          <h2>Acompanhe o dia a dia <em>na mata.</em></h2>
+        </div>
+        <a class="btn btn--light" href="#" data-ig>Seguir <span data-ig-handle>no Instagram</span></a>
+      </div>
+      <div class="reels" id="reels">
+        <!-- Substituído pelos Reels cadastrados em /content/reels.json -->
+        <a class="reel-tile" href="#" data-ig-soft><figure style="margin:0;height:100%"><img src="assets/img/loft-vidro-entardecer-deck.jpg" alt="Loft de vidro ao entardecer" loading="lazy"><figcaption>Fim de tarde no deck</figcaption></figure></a>
+        <a class="reel-tile" href="#" data-ig-soft><figure style="margin:0;height:100%"><img src="assets/img/fogo-de-chao-noite.jpg" alt="Fogo de chão à noite" loading="lazy"><figcaption>Noites em volta do fogo</figcaption></figure></a>
+        <a class="reel-tile" href="#" data-ig-soft><figure style="margin:0;height:100%"><img src="assets/img/quarto-netflix-neblina.jpg" alt="Quarto com vista para a mata com neblina" loading="lazy"><figcaption>Manhãs de neblina</figcaption></figure></a>
+        <a class="reel-tile" href="#" data-ig-soft><figure style="margin:0;height:100%"><img src="assets/img/pet-no-deck.jpg" alt="Cachorro de pelo preto e branco no deck de madeira" loading="lazy"><figcaption>Visitas de quatro patas</figcaption></figure></a>
+      </div>
+    </div>
+  </section>
+
+  <!-- AVALIAÇÕES -->
+  <section class="section" id="avaliacoes">
+    <div class="wrap" style="text-align:center">
+      <span class="eyebrow">Avaliações</span>
+      <h2>Quem já esteve aqui</h2>
+    </div>
+    <div class="wrap">
+      <div class="reviews" id="reviews"></div>
+      <div class="empty-state" id="reviews-empty" hidden>
+        <p>Estamos reunindo as avaliações dos nossos hóspedes para publicar aqui. Se você já se hospedou no Alpes Canela, adoraríamos saber como foi.</p>
+        <div class="actions"><a class="btn btn--dark" href="#" data-wa="Olá! Me hospedei no Alpes Canela e quero deixar meu depoimento:">Enviar meu depoimento</a></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTATO E RESERVAS -->
+  <section class="section section--dark" id="contato">
+    <div class="wrap contact">
+      <div>
+        <span class="eyebrow">Contato e reservas</span>
+        <h2>Planeje sua próxima <em>experiência.</em></h2>
+        <p class="muted" style="margin-top:1.4rem">Fale direto com o anfitrião. Sem intermediários, sem pressa: tire suas dúvidas, consulte datas e monte a estadia do seu jeito.</p>
+        <ul class="contact__channels">
+          <li><span>WhatsApp</span><a href="#" data-wa=""><span data-cfg-phone>Conversar agora</span></a></li>
+          <li><span>Instagram</span><a href="#" data-ig><span data-ig-handle>Instagram</span></a></li>
+          <li><span>E-mail</span><a href="#" data-cfg-mail></a></li>
+          <li><span>Localização</span><a href="#entorno" data-cfg-maps><span data-cfg-address>Canela · Serra Gaúcha · RS</span></a></li>
+        </ul>
+        <div style="margin-top:2rem"><a class="btn btn--wa" href="#" data-wa="">Falar no WhatsApp</a></div>
+      </div>
+
+      <form class="form" name="contato" method="POST" data-netlify="true" netlify-honeypot="bot-field" action="obrigado/index.html">
+        <input type="hidden" name="form-name" value="contato">
+        <p class="hp"><label>Não preencha: <input name="bot-field" tabindex="-1" autocomplete="off"></label></p>
+        <div class="field"><label for="f-nome">Nome</label><input id="f-nome" name="nome" required autocomplete="name"></div>
+        <div class="field"><label for="f-tel">WhatsApp / telefone</label><input id="f-tel" name="telefone" type="tel" autocomplete="tel"></div>
+        <div class="field full"><label for="f-email">E-mail</label><input id="f-email" name="email" type="email" required autocomplete="email"></div>
+        <div class="field full"><label for="f-chale">Hospedagem de interesse</label>
+          <select id="f-chale" name="chale">
+            <option value="">Ainda não sei / quero sugestões</option>
+            <option>Chalé Family</option>
+            <option>Loft White</option>
+            <option>Loft Wood</option>
+          </select>
+        </div>
+        <div class="field"><label for="f-in">Entrada</label><input id="f-in" name="entrada" type="date"></div>
+        <div class="field"><label for="f-out">Saída</label><input id="f-out" name="saida" type="date"></div>
+        <div class="field full"><label for="f-hosp">Número de hóspedes</label><input id="f-hosp" name="hospedes" inputmode="numeric" placeholder="Ex.: 2 adultos e 1 criança"></div>
+        <div class="field full"><label for="f-msg">Mensagem</label><textarea id="f-msg" name="mensagem" placeholder="Conte o que você está planejando"></textarea></div>
+        <div class="full form__actions">
+          <button class="btn btn--solid" type="submit">Enviar mensagem</button>
+          <button class="btn btn--light" type="button" data-form-wa>Enviar pelo WhatsApp</button>
+        </div>
+        <p class="full form__status" role="status" aria-live="polite"></p>
+      </form>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="site-footer__grid">
+      <div>
+        <img src="assets/img/logo.png" alt="Alpes Canela" loading="lazy" width="150">
+        <p class="muted" style="max-width:24em">No meio do mato, perto de tudo, longe do estresse. Chalés e lofts em Canela, Serra Gaúcha.</p>
+      </div>
+      <div>
+        <h4>Hospedagens</h4>
+        <ul><li><a href="chales/family/index.html">Chalé Family</a></li><li><a href="chales/loft-white/index.html">Loft White</a></li><li><a href="chales/loft-wood/index.html">Loft Wood</a></li></ul>
+      </div>
+      <div>
+        <h4>Explore</h4>
+        <ul><li><a href="index.html#experiencia">A experiência</a></li><li><a href="index.html#natureza">Fauna e flora</a></li><li><a href="conheca-canela/index.html">Conheça Canela</a></li><li><a href="index.html#entorno">Localização</a></li></ul>
+      </div>
+      <div>
+        <h4>Fale com a gente</h4>
+        <ul><li><a href="#" data-wa="">WhatsApp</a></li><li><a href="#" data-ig>Instagram</a></li><li><a href="index.html#contato">Formulário de contato</a></li></ul>
+      </div>
+    </div>
+    <div class="site-footer__base"><span>© <span id="year"></span> Alpes Canela · Canela, RS</span><span>Reservas confirmadas somente pelo anfitrião.</span></div>
+  </div>
+</footer>
+
+<dialog class="picker" id="picker" aria-labelledby="picker-title">
+  <button class="picker__close" type="button" aria-label="Fechar">×</button>
+  <span class="eyebrow">Consultar disponibilidade</span>
+  <h2 id="picker-title">Qual hospedagem?</h2>
+  <p class="muted">Cada chalé tem o seu próprio calendário.</p>
+  <ul>
+    <li><a href="chales/family/index.html#disponibilidade">Chalé Family <span>→</span></a></li>
+    <li><a href="chales/loft-white/index.html#disponibilidade">Loft White <span>→</span></a></li>
+    <li><a href="chales/loft-wood/index.html#disponibilidade">Loft Wood <span>→</span></a></li>
+  </ul>
+</dialog>
+</body>
+</html>

@@ -1,0 +1,145 @@
+{
+  "fonteCoordenadas": "OpenStreetMap (Nominatim), consultado em dezembro de 2026",
+  "pontos": [
+    {
+      "nome": "Catedral de Pedra",
+      "categoria": "atracao",
+      "cidade": "Canela",
+      "lat": -29.3637544, "lng": -50.8091968,
+      "descricao": "O cartão-postal de Canela: uma igreja de pedra basáltica em estilo gótico inglês, no coração da cidade. À noite, a fachada iluminada transforma a praça.",
+      "imagem": "",
+      "link": "",
+      "destaque": true
+    },
+    {
+      "nome": "Parque Estadual do Caracol",
+      "categoria": "parque",
+      "cidade": "Canela",
+      "lat": -29.3135384, "lng": -50.8543185,
+      "descricao": "Lar da Cascata do Caracol, com cerca de 130 metros de queda em meio à mata nativa. Tem mirantes e trilhas.",
+      "imagem": "",
+      "link": "",
+      "destaque": true
+    },
+    {
+      "nome": "Parque da Ferradura",
+      "categoria": "parque",
+      "cidade": "Canela",
+      "lat": -29.2707271, "lng": -50.8449471,
+      "descricao": "Mirantes sobre o cânion onde o Rio Santa Cruz desenha uma curva em forma de ferradura. Um dos visuais mais impressionantes da Serra.",
+      "imagem": "",
+      "link": "",
+      "destaque": true
+    },
+    {
+      "nome": "Skyglass Canela",
+      "categoria": "atracao",
+      "cidade": "Canela",
+      "lat": -29.2701875, "lng": -50.8441796,
+      "descricao": "Plataforma de vidro suspensa sobre o vale, para quem quer ver a Serra de um ângulo diferente.",
+      "imagem": "",
+      "link": "",
+      "destaque": true
+    },
+    {
+      "nome": "Castelinho Caracol",
+      "categoria": "atracao",
+      "cidade": "Canela",
+      "lat": -29.3355454, "lng": -50.8501539,
+      "descricao": "Casa histórica construída por imigrantes alemães, hoje aberta à visitação como museu.",
+      "imagem": "",
+      "link": "",
+      "destaque": false
+    },
+    {
+      "nome": "Mundo a Vapor",
+      "categoria": "atracao",
+      "cidade": "Canela",
+      "lat": -29.3616839, "lng": -50.8348580,
+      "descricao": "Museu de máquinas a vapor em funcionamento. A fachada com o trem que atravessa a parede é uma das fotos mais conhecidas da cidade.",
+      "imagem": "",
+      "link": "",
+      "destaque": false
+    },
+    {
+      "nome": "Parque das Sequoias",
+      "categoria": "parque",
+      "cidade": "Canela",
+      "lat": -29.3718462, "lng": -50.7915748,
+      "descricao": "Área verde com sequoias, trilhas e espaço para contemplação.",
+      "imagem": "",
+      "link": "",
+      "destaque": false
+    },
+    {
+      "nome": "Alpen Park",
+      "categoria": "atracao",
+      "cidade": "Canela",
+      "lat": -29.3615506, "lng": -50.7854599,
+      "descricao": "Parque de aventura com montanha-russa alpina e atrações para toda a família.",
+      "imagem": "",
+      "link": "",
+      "destaque": false
+    },
+    {
+      "nome": "Lago Negro",
+      "categoria": "parque",
+      "cidade": "Gramado",
+      "lat": -29.3949618, "lng": -50.8756109,
+      "descricao": "Um dos cenários mais clássicos de Gramado, com o lago cercado de árvores e passeio de pedalinho.",
+      "imagem": "",
+      "link": "",
+      "destaque": true
+    },
+    {
+      "nome": "Rua Coberta",
+      "categoria": "atracao",
+      "cidade": "Gramado",
+      "lat": -29.3784440, "lng": -50.8730116,
+      "descricao": "No centro de Gramado, reúne cafés, restaurantes e eventos ao longo do ano.",
+      "imagem": "",
+      "link": "",
+      "destaque": false
+    },
+    {
+      "nome": "Igreja Matriz São Pedro",
+      "categoria": "atracao",
+      "cidade": "Gramado",
+      "lat": -29.3794571, "lng": -50.8741225,
+      "descricao": "A igreja de pedra do centro de Gramado, ao lado da Rua Coberta.",
+      "imagem": "",
+      "link": "",
+      "destaque": false
+    },
+    {
+      "nome": "Praça João Corrêa",
+      "categoria": "centro",
+      "cidade": "Canela",
+      "lat": -29.3633004, "lng": -50.8138082,
+      "descricao": "A praça central de Canela, cercada de cafés, lojas e restaurantes.",
+      "imagem": "",
+      "link": "",
+      "destaque": false
+    },
+    {
+      "nome": "Estação Rodoviária de Canela",
+      "categoria": "servico",
+      "cidade": "Canela",
+      "lat": -29.3653170, "lng": -50.8139916,
+      "descricao": "Terminal rodoviário no centro da cidade.",
+      "imagem": "",
+      "link": "",
+      "destaque": false
+    },
+    {
+      "nome": "Hospital de Caridade de Canela",
+      "categoria": "servico",
+      "cidade": "Canela",
+      "lat": -29.3608084, "lng": -50.8081373,
+      "descricao": "Hospital no centro de Canela.",
+      "imagem": "",
+      "link": "",
+      "destaque": false
+    }
+  ]
+}

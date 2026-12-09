@@ -1,0 +1,65 @@
+{
+  "slug": "loft-white",
+  "nome": "Loft White",
+  "placa": { "fundo": "#ffffff", "texto": "#111111" },
+  "posicao": "frente-esquerda",
+  "posicaoTexto": "Na parte frontal esquerda do terreno.",
+  "chamada": "A mata pela janela e a rotina na mão.",
+  "resumo": "Claro, aconchegante e conectado: internet rápida, Netflix e espaço para trabalhar, perto do centro de Canela.",
+  "descricao": [
+    "O Loft White é claro e aconchegante. É para quem quer a mata pela janela sem largar a rotina: tem internet rápida, Netflix e espaço para trabalhar quando precisar.",
+    "Quando o expediente acaba, o centro de Canela está perto, com seus cafés e restaurantes. E, à noite, o silêncio da mata volta a ser seu."
+  ],
+  "capacidade": null,
+  "suites": null,
+  "camas": "",
+  "metragem": null,
+  "petFriendly": null,
+  "lareira": null,
+  "preco": { "aPartirDe": null, "observacao": "" },
+  "minimoNoites": null,
+  "destaques": [
+    "Internet rápida",
+    "Netflix",
+    "Espaço para home office",
+    "Perto do centro de Canela"
+  ],
+  "comodidades": [
+    "Internet rápida (Wi-Fi)",
+    "Netflix",
+    "Espaço para home office",
+    "Paredes de vidro voltadas para a mata",
+    "Deck externo com varal de luzes",
+    "Ar-condicionado",
+    "Cozinha equipada: cooktop a gás, micro-ondas, frigobar, liquidificador e chaleira elétrica",
+    "Louças, canecas, copos e taças",
+    "Mesa para dois",
+    "Sofá",
+    "Cortinas em todo o perímetro de vidro",
+    "Banheiro com box de vidro e espelho iluminado",
+    "Toalhas"
+  ],
+  "imagemCapa": "/assets/img/white-exterior-deck-mata.jpg",
+  "galeria": [
+    { "src": "/assets/img/white-exterior-deck-mata.jpg", "alt": "Loft White visto de fora, com paredes de vidro, deck de madeira e varal de luzes entre árvores cobertas de musgo em Canela" },
+    { "src": "/assets/img/white-sala-cozinha-vidro.jpg", "alt": "Interior do Loft White com cama, sofá, mesa para dois e cozinha, com parede de vidro voltada para a mata" },
+    { "src": "/assets/img/white-cama-vista-chuva.jpg", "alt": "Vista da cama do Loft White para a mata em um dia de chuva, com gotas no vidro e samambaias lá fora" },
+    { "src": "/assets/img/white-cafe-chuva-vidro.jpg", "alt": "Mesa posta para o café com garrafa térmica e canecas pretas, com chuva no vidro e samambaias ao fundo" },
+    { "src": "/assets/img/white-mesa-cafe-vista-mata.jpg", "alt": "Mesa redonda para dois com cadeiras brancas de frente para a floresta" },
+    { "src": "/assets/img/white-quarto-cortinas-noite.jpg", "alt": "Loft White à noite com as cortinas fechadas, cama de casal, sofá e ar-condicionado" },
+    { "src": "/assets/img/white-cozinha-completa.jpg", "alt": "Cozinha do Loft White com cooktop a gás, frigobar, micro-ondas, liquidificador, chaleira e prateleiras com louças" },
+    { "src": "/assets/img/white-cozinha-prateleiras.jpg", "alt": "Detalhe da bancada de granito com pia, cooktop e prateleira com taças e canecas" },
+    { "src": "/assets/img/white-sofa-ar-condicionado.jpg", "alt": "Sofá cinza com manta e ar-condicionado no Loft White" },
+    { "src": "/assets/img/white-banheiro-box.jpg", "alt": "Banheiro do Loft White com box de vidro, revestimento de tijolinho branco e espelho com iluminação" },
+    { "src": "/assets/img/white-banheiro-espelho.jpg", "alt": "Pia com espelho iluminado e toalhas brancas no banheiro do Loft White" },
+    { "src": "/assets/img/white-caminho-pedras-bromelias.jpg", "alt": "Caminho de pedras entre árvores com bromélias e samambaias no Alpes Canela" },
+    { "src": "/assets/img/white-mesa-cafe-detalhe.jpg", "alt": "Detalhe da mesa posta com jarra, copos e canecas diante da mata" },
+    { "src": "/assets/img/white-mesa-cafe-vista-mata-2.jpg", "alt": "Mesa para dois junto à parede de vidro com vista para a floresta nativa" },
+    { "src": "/assets/img/loft-claro-cozinha-deck.jpg", "alt": "Interior claro do Loft White com mesa, cozinha equipada e deck voltado para a mata em Canela" }
+  ],
+  "linkReserva": "",
+  "seo": {
+    "titulo": "Loft White em Canela RS | Internet rápida e home office | Alpes Canela",
+    "descricao": "Loft aconchegante em meio à natureza, perto do centro de Canela, com internet rápida, Netflix e espaço para home office. Consulte as datas pelo WhatsApp."
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "nome": "Alpes Canela",
+  "slogan": "No meio do mato, perto de tudo, longe do estresse.",
+  "dominio": "",
+  "whatsapp": "",
+  "whatsappMensagemPadrao": "Olá! Encontrei o Alpes Canela pelo site e gostaria de mais informações sobre a hospedagem.",
+  "instagram": "",
+  "email": "",
+  "endereco": "",
+  "cidade": "Canela",
+  "estado": "RS",
+  "cep": "",
+  "localizacao": { "lat": null, "lng": null },
+  "googleMapsLink": "",
+  "googleAvaliacoesLink": "",
+  "airbnbPerfilLink": "",
+  "checkin": "",
+  "checkout": "",
+  "heroVideo": "",
+  "heroImagem": "/assets/img/loft-vidro-exterior-anoitecer.jpg"
+}

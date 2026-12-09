@@ -1,0 +1,6 @@
+User-agent: *
+Allow: /
+Disallow: /admin/
+Disallow: /obrigado/
+# Quando o domínio estiver definido, acrescente a linha:
+# Sitemap: https://SEU-DOMINIO/sitemap.xml

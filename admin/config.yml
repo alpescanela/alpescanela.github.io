@@ -1,0 +1,244 @@
+# Painel administrativo do Alpes Canela (Decap CMS)
+# Cada alteração salva aqui vira um commit no GitHub e o site é atualizado sozinho.
+#
+# ANTES DE USAR: troque "SEU-USUARIO/alpes-canela" pelo repositório real no GitHub
+# e siga o passo a passo do README.md (seção "Painel administrativo").
+
+backend:
+  name: github
+  repo: danielbruzacaferreira-cell/alpes-canela
+  branch: main
+  commit_messages:
+    update: "Painel: atualiza {{collection}} “{{slug}}”"
+
+# Para testar o painel no seu computador sem GitHub:  npx decap-server  (e abra /admin)
+local_backend: true
+
+locale: pt
+site_url: /
+display_url: /
+logo_url: /assets/img/logo.png
+
+media_folder: assets/img/uploads
+public_folder: /assets/img/uploads
+
+collections:
+
+  # ------------------------------------------------------------------ CHALÉS
+  - name: chales
+    label: Chalés
+    label_singular: Chalé
+    description: Fotos, textos, comodidades, capacidade e preços de cada hospedagem.
+    editor: { preview: false }
+    files:
+      - name: family
+        label: Chalé Family
+        file: content/chales/family.json
+        format: json
+        fields: &chaleFields
+          - { name: slug, label: "Identificador (não alterar)", widget: hidden }
+          - { name: nome, label: Nome }
+          - name: placa
+            label: Cores da placa
+            widget: object
+            fields:
+              - { name: fundo, label: "Cor de fundo", widget: color }
+              - { name: texto, label: "Cor do texto", widget: color }
+          - { name: posicao, label: "Posição no terreno", widget: select, options: [ { label: "Fundos", value: fundos }, { label: "Frente — esquerda", value: frente-esquerda }, { label: "Frente — direita", value: frente-direita } ] }
+          - { name: posicaoTexto, label: "Texto da posição no terreno" }
+          - { name: chamada, label: "Frase de chamada (aparece no topo)" }
+          - { name: resumo, label: "Resumo (aparece na página inicial)", widget: text }
+          - { name: descricao, label: "Descrição (parágrafos)", widget: list, field: { name: paragrafo, label: Parágrafo, widget: text } }
+          - { name: capacidade, label: "Capacidade máxima (pessoas) — deixe em branco se não quiser exibir", widget: number, value_type: int, required: false }
+          - { name: suites, label: "Número de suítes", widget: number, value_type: int, required: false }
+          - { name: camas, label: "Camas (ex.: 1 cama queen + 1 sofá-cama)", required: false }
+          - { name: metragem, label: "Área (m²)", widget: number, value_type: int, required: false }
+          - { name: petFriendly, label: "Aceita pets? (em branco = não informar)", widget: select, required: false, options: [ { label: "Sim", value: "sim" }, { label: "Não", value: "nao" } ] }
+          - { name: lareira, label: "Tem lareira? (em branco = não informar)", widget: select, required: false, options: [ { label: "Sim", value: "sim" }, { label: "Não", value: "nao" } ] }
+          - name: preco
+            label: Preço
+            widget: object
+            fields:
+              - { name: aPartirDe, label: "A partir de (R$ por noite) — em branco = 'Consulte o anfitrião'", required: false }
+              - { name: observacao, label: "Observação (ex.: valores para 2 pessoas)", required: false }
+          - { name: minimoNoites, label: "Estadia mínima (noites)", widget: number, value_type: int, required: false }
+          - { name: destaques, label: "Destaques", widget: list, field: { name: item, label: Destaque } }
+          - { name: comodidades, label: "Comodidades", widget: list, field: { name: item, label: Comodidade } }
+          - { name: imagemCapa, label: "Foto de capa", widget: image }
+          - name: galeria
+            label: Galeria de fotos
+            widget: list
+            fields:
+              - { name: src, label: Foto, widget: image }
+              - { name: alt, label: "Descrição da foto (para Google e acessibilidade)" }
+          - { name: linkReserva, label: "Link de reserva online (Airbnb, Booking ou motor de reservas) — opcional", required: false }
+          - name: seo
+            label: SEO (Google)
+            widget: object
+            fields:
+              - { name: titulo, label: "Título da página" }
+              - { name: descricao, label: "Descrição para o Google (até ~155 caracteres)", widget: text }
+      - name: loft-white
+        label: Loft White
+        file: content/chales/loft-white.json
+        format: json
+        fields: *chaleFields
+      - name: loft-wood
+        label: Loft Wood
+        file: content/chales/loft-wood.json
+        format: json
+        fields: *chaleFields
+
+  # ------------------------------------------------------------ CALENDÁRIOS
+  - name: disponibilidade
+    label: Calendários
+    description: >-
+      Um calendário por chalé. Cole os links iCal do Airbnb/Booking para sincronizar
+      automaticamente, ou marque manualmente os períodos ocupados.
+    editor: { preview: false }
+    files:
+      - name: cal-family
+        label: Calendário · Chalé Family
+        file: content/disponibilidade/family.json
+        format: json
+        fields: &calFields
+          - { name: chale, label: chale, widget: hidden }
+          - name: ical
+            label: Sincronização iCal
+            widget: object
+            fields:
+              - { name: airbnb, label: "Link iCal do Airbnb", required: false }
+              - { name: booking, label: "Link iCal do Booking.com", required: false }
+              - { name: outro, label: "Link iCal de outro sistema", required: false }
+          - name: bloqueios
+            label: Períodos ocupados (manual)
+            widget: list
+            summary: "{{fields.inicio}} → {{fields.fim}}"
+            fields:
+              - { name: inicio, label: "Entrada (primeira noite ocupada)", widget: datetime, format: "YYYY-MM-DD", date_format: "DD/MM/YYYY", time_format: false }
+              - { name: fim, label: "Saída (esta noite já fica livre)", widget: datetime, format: "YYYY-MM-DD", date_format: "DD/MM/YYYY", time_format: false }
+              - { name: motivo, label: "Anotação interna (não aparece no site)", required: false }
+      - name: cal-loft-white
+        label: Calendário · Loft White
+        file: content/disponibilidade/loft-white.json
+        format: json
+        fields: *calFields
+      - name: cal-loft-wood
+        label: Calendário · Loft Wood
+        file: content/disponibilidade/loft-wood.json
+        format: json
+        fields: *calFields
+
+  # ---------------------------------------------------- CONTEÚDO DO SITE
+  - name: site
+    label: Site
+    editor: { preview: false }
+    files:
+      - name: config
+        label: Contatos e redes sociais
+        file: content/config.json
+        format: json
+        fields:
+          - { name: nome, label: Nome }
+          - { name: slogan, label: Slogan }
+          - { name: dominio, label: "Domínio do site (ex.: https://www.alpescanela.com.br)", required: false }
+          - { name: whatsapp, label: "WhatsApp com DDI e DDD, só números (ex.: 5554999999999)", required: false }
+          - { name: whatsappMensagemPadrao, label: "Mensagem padrão do WhatsApp", widget: text }
+          - { name: instagram, label: "Instagram (@usuario ou link)", required: false }
+          - { name: email, label: E-mail, required: false }
+          - { name: endereco, label: "Endereço", required: false }
+          - { name: cidade, label: Cidade }
+          - { name: estado, label: Estado }
+          - { name: cep, label: CEP, required: false }
+          - name: localizacao
+            label: "Coordenadas da propriedade (copie do Google Maps: clique com o botão direito no local)"
+            widget: object
+            fields:
+              - { name: lat, label: "Latitude (ex.: -29.36)", widget: number, value_type: float, required: false }
+              - { name: lng, label: "Longitude (ex.: -50.81)", widget: number, value_type: float, required: false }
+          - { name: googleMapsLink, label: "Link do Google Maps da propriedade", required: false }
+          - { name: googleAvaliacoesLink, label: "Link das avaliações no Google", required: false }
+          - { name: airbnbPerfilLink, label: "Link do anúncio/perfil no Airbnb", required: false }
+          - { name: checkin, label: "Horário de check-in (ex.: a partir das 15h)", required: false }
+          - { name: checkout, label: "Horário de check-out (ex.: até as 11h)", required: false }
+          - { name: heroVideo, label: "Vídeo do topo da página inicial (arquivo .mp4, opcional)", widget: file, required: false }
+          - { name: heroImagem, label: "Imagem do topo da página inicial", widget: image }
+
+      - name: reels
+        label: Instagram e Reels
+        file: content/reels.json
+        format: json
+        fields:
+          - { name: titulo, label: Título }
+          - name: itens
+            label: Reels e posts
+            hint: "Cole o link de cada Reel (ex.: https://www.instagram.com/reel/ABC123/). Eles aparecem no site com o player oficial do Instagram."
+            widget: list
+            fields:
+              - { name: url, label: "Link do Reel ou post" }
+              - { name: legenda, label: "Legenda curta", required: false }
+
+      - name: depoimentos
+        label: Avaliações e depoimentos
+        file: content/depoimentos.json
+        format: json
+        fields:
+          - name: itens
+            label: Depoimentos
+            hint: "Publique apenas depoimentos reais, com autorização do hóspede."
+            widget: list
+            summary: "{{fields.nome}} — {{fields.chale}}"
+            fields:
+              - { name: nome, label: "Nome do hóspede" }
+              - { name: texto, label: Depoimento, widget: text }
+              - { name: nota, label: "Nota (1 a 5)", widget: number, value_type: int, min: 1, max: 5, required: false }
+              - { name: chale, label: "Hospedagem", widget: select, required: false, options: ["Chalé Family", "Loft White", "Loft Wood"] }
+              - { name: origem, label: "Origem (ex.: Google, Airbnb, direto)", required: false }
+              - { name: foto, label: "Foto (somente com autorização)", widget: image, required: false }
+              - { name: autorizado, label: "Hóspede autorizou a publicação", widget: boolean, default: false }
+
+      - name: entorno
+        label: Mapa e atrações turísticas
+        file: content/entorno.json
+        format: json
+        fields:
+          - { name: fonteCoordenadas, label: "Fonte das coordenadas", required: false }
+          - name: pontos
+            label: Pontos no mapa
+            widget: list
+            summary: "{{fields.nome}} ({{fields.cidade}})"
+            fields:
+              - { name: nome, label: Nome }
+              - name: categoria
+                label: Categoria
+                widget: select
+                options:
+                  - { label: "Atração", value: atracao }
+                  - { label: "Parque / natureza", value: parque }
+                  - { label: "Centro", value: centro }
+                  - { label: "Restaurante", value: restaurante }
+                  - { label: "Café", value: cafe }
+                  - { label: "Supermercado", value: mercado }
+                  - { label: "Serviço útil", value: servico }
+              - { name: cidade, label: Cidade }
+              - { name: lat, label: Latitude, widget: number, value_type: float }
+              - { name: lng, label: Longitude, widget: number, value_type: float }
+              - { name: descricao, label: Descrição, widget: text }
+              - { name: imagem, label: "Foto (opcional)", widget: image, required: false }
+              - { name: link, label: "Link externo (opcional)", required: false }
+              - { name: destaque, label: "Destacar na página Conheça Canela", widget: boolean, default: false }
+
+      - name: natureza
+        label: Fauna e flora (avistamentos)
+        file: content/natureza.json
+        format: json
+        fields:
+          - name: avistamentos
+            label: Avistamentos no Alpes Canela
+            hint: "Registre apenas espécies realmente vistas na propriedade, de preferência com foto."
+            widget: list
+            fields:
+              - { name: nome, label: "Espécie (ex.: Bugio-ruivo)" }
+              - { name: foto, label: Foto, widget: image, required: false }
+              - { name: data, label: "Quando (ex.: Inverno de 2026)", required: false }
+              - { name: nota, label: "Observação", required: false }

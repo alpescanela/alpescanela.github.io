@@ -1,0 +1,61 @@
+{
+  "slug": "loft-wood",
+  "nome": "Loft Wood",
+  "placa": { "fundo": "#5a3420", "texto": "#ffffff" },
+  "posicao": "frente-direita",
+  "posicaoTexto": "Na parte frontal direita do terreno.",
+  "chamada": "Madeira, vidro e a floresta inteira do lado de fora.",
+  "resumo": "O calor da madeira, paredes de vidro e um deck no meio da mata: um loft para desacelerar a dois.",
+  "descricao": [
+    "No Loft Wood, a madeira aquece o ambiente e as paredes de vidro emolduram a floresta. Você acorda com a luz filtrada pelas árvores e o som dos pássaros entrando pela porta.",
+    "Ao entardecer, as luzes se acendem e o deck vira o lugar da taça de vinho, da conversa e do silêncio bom. Quando chove, basta ficar ali dentro e ver a mata mudar de cor."
+  ],
+  "capacidade": null,
+  "suites": null,
+  "camas": "",
+  "metragem": null,
+  "petFriendly": null,
+  "lareira": null,
+  "preco": { "aPartirDe": null, "observacao": "" },
+  "minimoNoites": null,
+  "destaques": [
+    "Paredes de vidro com vista para a mata",
+    "Deck privativo entre as árvores",
+    "Acabamento em madeira"
+  ],
+  "comodidades": [
+    "Paredes de vidro voltadas para a mata",
+    "Deck externo com cadeiras",
+    "Ar-condicionado",
+    "Smart TV com Netflix",
+    "Cozinha equipada: cooktop a gás, micro-ondas, frigobar, liquidificador e chaleira elétrica",
+    "Louças, copos e taças",
+    "Mesa para refeições",
+    "Sofá",
+    "Rede suspensa ao lado do deck",
+    "Banheiro com box de vidro e espelho iluminado",
+    "Toalhas"
+  ],
+  "imagemCapa": "/assets/img/loft-vidro-entardecer-deck.jpg",
+  "galeria": [
+    { "src": "/assets/img/loft-vidro-entardecer-deck.jpg", "alt": "Loft Wood ao entardecer, com paredes de vidro, interior em madeira e deck entre as árvores em Canela" },
+    { "src": "/assets/img/loft-vidro-exterior-anoitecer.jpg", "alt": "Fachada de vidro do Loft Wood iluminada ao anoitecer, cercada por samambaias e mata nativa" },
+    { "src": "/assets/img/wood-exterior-deck-rede.jpg", "alt": "Loft Wood entre árvores cobertas de musgo, com deck de madeira, paredes de vidro e rede suspensa ao lado" },
+    { "src": "/assets/img/wood-interior-vista-mata.jpg", "alt": "Interior do Loft Wood com cama, mesa para dois e paredes de vidro abertas para o deck e a mata" },
+    { "src": "/assets/img/wood-sofa-madeira.jpg", "alt": "Sofá preto, ar-condicionado e parede de madeira no Loft Wood, com a cozinha ao fundo" },
+    { "src": "/assets/img/wood-espumante-pinhas.jpg", "alt": "Taças, espumante e pinhas sobre tábua de madeira, com a cozinha do Loft Wood ao fundo" },
+    { "src": "/assets/img/interior-madeira-vidro-floresta.jpg", "alt": "Interior do Loft Wood com teto de madeira, cama de casal, mesa e vista ampla para a floresta" },
+    { "src": "/assets/img/quarto-netflix-neblina.jpg", "alt": "Cama do Loft Wood de frente para a mata com neblina e TV com Netflix" },
+    { "src": "/assets/img/cama-bandeja-cafe-vista-mata.jpg", "alt": "Bandeja de café na cama com vista para as árvores pelas paredes de vidro" },
+    { "src": "/assets/img/mesa-vista-floresta.jpg", "alt": "Mesa para dois com xícaras de frente para a floresta" },
+    { "src": "/assets/img/cozinha-completa-madeira.jpg", "alt": "Cozinha equipada com cooktop, micro-ondas, liquidificador, chaleira e louças" },
+    { "src": "/assets/img/cozinha-pia-bancada.jpg", "alt": "Bancada de granito com pia, cooktop a gás e eletrodomésticos" },
+    { "src": "/assets/img/wood-banheiro-box.jpg", "alt": "Banheiro do Loft Wood com espelho iluminado, gabinete com tampo de madeira e box de vidro com revestimento de tijolinho branco" },
+    { "src": "/assets/img/wood-banheiro-pia.jpg", "alt": "Pia com espelho iluminado e toalheiro com toalhas brancas no banheiro do Loft Wood" }
+  ],
+  "linkReserva": "",
+  "seo": {
+    "titulo": "Loft Wood em Canela RS | Loft de vidro na mata | Alpes Canela",
+    "descricao": "Loft com paredes de vidro, acabamento em madeira e deck no meio da mata, perto do centro de Canela e com acesso fácil a Gramado. Consulte as datas."
+  }
+}

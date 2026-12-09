@@ -1,0 +1,61 @@
+{
+  "slug": "family",
+  "nome": "Chalé Family",
+  "placa": { "fundo": "#111111", "texto": "#ffffff" },
+  "posicao": "fundos",
+  "posicaoTexto": "Na parte posterior do terreno, o ponto mais recolhido do Alpes Canela.",
+  "chamada": "Duas suítes, a mata ao redor e tempo para estar junto.",
+  "resumo": "Um chalé com duas suítes para quem viaja em família ou com amigos e quer espaço para cada um, sem abrir mão de estar perto.",
+  "descricao": [
+    "O Chalé Family fica na parte de trás do terreno, o canto mais recolhido do Alpes Canela. É para quem viaja em família ou com amigos e quer privacidade para cada um, mas vontade de estar junto.",
+    "São duas suítes. Cada pessoa tem o seu canto para descansar, e os momentos importantes acontecem juntos: o café da manhã sem pressa, o chimarrão de fim de tarde, a conversa em volta do fogo."
+  ],
+  "capacidade": null,
+  "suites": 2,
+  "camas": "",
+  "metragem": null,
+  "petFriendly": null,
+  "lareira": null,
+  "preco": { "aPartirDe": null, "observacao": "" },
+  "minimoNoites": null,
+  "destaques": [
+    "Duas suítes",
+    "Aquecedor a lenha para os dias frios",
+    "Localização mais reservada do terreno",
+    "Ideal para famílias e grupos de amigos"
+  ],
+  "comodidades": [
+    "Duas suítes",
+    "Paredes de vidro voltadas para a mata",
+    "Deck de madeira entre as árvores",
+    "Aquecedor a lenha",
+    "Ar-condicionado",
+    "Smart TV",
+    "Wi-Fi",
+    "Mesa de jantar para quatro",
+    "Cozinha com fogão de quatro bocas e forno",
+    "Café, chás, açúcar e sal para começar o dia",
+    "Fechadura eletrônica",
+    "Toalhas e sabonete"
+  ],
+  "imagemCapa": "/assets/img/family-placa.jpg",
+  "galeria": [
+    { "src": "/assets/img/family-placa.jpg", "alt": "Placa do Chalé Family entre samambaias, em frente ao deck e à fachada de vidro" },
+    { "src": "/assets/img/family-exterior-deck.jpg", "alt": "Chalé Family visto de fora, com deck de madeira, escada e árvores nativas cobertas de musgo" },
+    { "src": "/assets/img/family-sala-jantar-2.jpg", "alt": "Sala de jantar do Chalé Family com mesa redonda para quatro, cadeiras com pelegos, aquecedor a lenha e portas de vidro para a mata" },
+    { "src": "/assets/img/family-quarto-vista.jpg", "alt": "Suíte do Chalé Family com cama de casal, ar-condicionado e porta de vidro para o deck e a floresta" },
+    { "src": "/assets/img/family-vista-deck-mata.jpg", "alt": "Vista do deck do Chalé Family para a mata nativa com samambaias gigantes" },
+    { "src": "/assets/img/family-aquecedor-lenha.jpg", "alt": "Aquecedor a lenha ao lado da mesa de jantar do Chalé Family" },
+    { "src": "/assets/img/family-sala-jantar.jpg", "alt": "Mesa de jantar com pelegos, TV e portas de vidro no Chalé Family" },
+    { "src": "/assets/img/family-cozinha.jpg", "alt": "Cozinha do Chalé Family com fogão de quatro bocas e forno, pia e janelas para a mata" },
+    { "src": "/assets/img/family-cozinha-janela.jpg", "alt": "Bancada de granito com pia e janela panorâmica para a mata na cozinha do Chalé Family" },
+    { "src": "/assets/img/family-fachada-vidro.jpg", "alt": "Fachada de vidro do Chalé Family com cortinas e deck de madeira ao sol" },
+    { "src": "/assets/img/family-cafe-chas.jpg", "alt": "Potes de café, sal e açúcar e caixas de chá na bancada da cozinha" },
+    { "src": "/assets/img/family-banheiro-amenities.jpg", "alt": "Sabonete e copo de cerâmica sobre toalha ao lado da pia" }
+  ],
+  "linkReserva": "",
+  "seo": {
+    "titulo": "Chalé Family em Canela RS | Duas suítes na mata | Alpes Canela",
+    "descricao": "Chalé com duas suítes em meio à natureza, perto do centro de Canela, na Serra Gaúcha. Ideal para famílias e amigos. Consulte as datas e fale com o anfitrião."
+  }
+}

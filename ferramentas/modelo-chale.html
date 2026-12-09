@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <script>window.AC_ROOT="../../";</script>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{TITLE}}</title>
+  <meta name="description" content="{{DESC}}">
+  <meta name="theme-color" content="#1c261e">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="pt_BR">
+  <meta property="og:site_name" content="Alpes Canela">
+  <meta property="og:title" content="{{TITLE}}">
+  <meta property="og:description" content="{{DESC}}">
+  <meta property="og:image" content="{{OGIMG}}">
+  <link rel="icon" type="image/png" href="../../assets/img/favicon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../assets/css/style.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Accommodation",
+    "name": "{{NOME}} — Alpes Canela",
+    "description": "{{DESC}}",
+    "image": "{{OGIMG}}",
+    "address": { "@type": "PostalAddress", "addressLocality": "Canela", "addressRegion": "RS", "addressCountry": "BR" },
+    "containedInPlace": { "@type": "LodgingBusiness", "name": "Alpes Canela", "url": "/" }
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      { "@type": "ListItem", "position": 1, "name": "Início", "item": "/" },
+      { "@type": "ListItem", "position": 2, "name": "Chalés", "item": "/#chales" },
+      { "@type": "ListItem", "position": 3, "name": "{{NOME}}" }
+    ]
+  }
+  </script>
+  <script src="../../assets/js/site.js" defer></script>
+  <script src="../../assets/js/chale.js" defer></script>
+</head>
+<body data-chale="{{SLUG}}" data-wa-msg="Olá! Estou vendo o {{NOME}} no site do Alpes Canela e gostaria de mais informações.">
+<a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
+
+<header class="site-header">
+  <div class="wrap site-header__bar">
+    <a class="brand" href="../../index.html" aria-label="Alpes Canela — página inicial">
+      <img class="brand__logo" src="../../assets/img/logo.png" alt="Alpes Canela" width="62" height="52">
+      <span class="brand__word">Alpes Canela<small>Serra Gaúcha</small></span>
+    </a>
+    <button class="menu-toggle" aria-label="Abrir menu" aria-expanded="false" aria-controls="nav"><span></span><span></span></button>
+    <nav class="nav" id="nav" aria-label="Principal">
+      <a href="../../index.html#chales" aria-current="page">Chalés</a>
+      <a href="../../index.html#experiencia">Experiência</a>
+      <a href="../../index.html#natureza">Natureza</a>
+      <a href="../../conheca-canela/index.html">Conheça Canela</a>
+      <a href="../../index.html#entorno">Localização</a>
+      <a href="../../index.html#contato">Contato</a>
+      <a class="btn btn--light" href="#disponibilidade">Ver datas</a>
+    </nav>
+  </div>
+</header>
+
+<main id="conteudo">
+  <section class="stay-hero">
+    <img class="stay-hero__bg" id="stay-hero-bg" src="{{OGIMG}}" alt="{{NOME}} — hospedagem em meio à mata em Canela, Serra Gaúcha" fetchpriority="high">
+    <div class="wrap">
+      <nav class="crumbs" aria-label="Você está em"><a href="../../index.html">Início</a> / <a href="../../index.html#chales">Chalés</a> / {{NOME}}</nav>
+      <span id="stay-placa"></span>
+      <h1>{{NOME}}</h1>
+      <p class="chamada" id="stay-chamada"></p>
+      <div class="stay-hero__actions">
+        <a class="btn btn--solid" href="#disponibilidade">Consultar datas</a>
+        <a class="btn btn--light" href="#" data-wa="Olá! Estou vendo o {{NOME}} no site do Alpes Canela e gostaria de mais informações.">Falar com o anfitrião</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap stay-intro">
+      <div class="stay-intro__text reveal" id="stay-desc" aria-live="polite"></div>
+      <aside class="reveal">
+        <span class="eyebrow">Informações da hospedagem</span>
+        <ul class="facts" id="facts"></ul>
+        <figure class="plot" id="plot"></figure>
+      </aside>
+    </div>
+    <div class="wrap">
+      <div class="gallery" id="gallery"></div>
+    </div>
+  </section>
+
+  <section class="section section--sand">
+    <div class="wrap amenities">
+      <div class="reveal">
+        <span class="eyebrow">Destaques</span>
+        <h2>O que torna este lugar <em>especial</em></h2>
+        <ul class="highlights" id="highlights"></ul>
+      </div>
+      <div class="reveal">
+        <span class="eyebrow">Comodidades</span>
+        <h2>Para você <em>só chegar</em></h2>
+        <ul class="check-list" id="amenities"></ul>
+        <p class="note">Quer confirmar algum item específico? Pergunte ao anfitrião antes de reservar.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- CALENDÁRIO INDIVIDUAL -->
+  <section class="section section--dark" id="disponibilidade">
+    <div class="wrap">
+      <span class="eyebrow">Disponibilidade · {{NOME}}</span>
+      <h2 style="margin-bottom:clamp(32px,5vw,56px)">Consulte as datas <em>disponíveis.</em></h2>
+      <div class="booking">
+        <div>
+          <div class="cal" id="calendar" aria-label="Calendário de disponibilidade do {{NOME}}"></div>
+          <div class="cal__legend">
+            <span><i class="lg-sel"></i>Sua seleção</span>
+            <span><i class="lg-blk"></i>Indisponível</span>
+            <button type="button" id="cal-clear" class="link-arrow" style="background:none;border:0;border-bottom:1px solid currentColor;color:inherit;cursor:pointer;padding:0 0 .3em">Limpar datas</button>
+          </div>
+          <p class="note" id="cal-source"></p>
+        </div>
+
+        <div class="request">
+          <ul class="summary" id="sum"></ul>
+          <div class="guests">
+            <div class="field"><label for="adultos">Adultos</label>
+              <select id="adultos"><option>1</option><option selected>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>7</option><option>8</option></select></div>
+            <div class="field"><label for="criancas">Crianças</label>
+              <select id="criancas"><option selected>0</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option></select></div>
+          </div>
+          <label id="pet-field" hidden style="display:flex;gap:10px;align-items:center;margin-top:16px;font-size:.95rem"><input type="checkbox" id="pet"> Vou levar meu pet</label>
+          <p class="form__status err" id="req-warn" role="status"></p>
+          <div class="actions">
+            <a class="btn btn--wa" id="req-wa" href="#" target="_blank" rel="noopener">Consultar pelo WhatsApp</a>
+            <a class="btn btn--light" id="req-reserve" href="#solicitar">Solicitar reserva</a>
+          </div>
+        </div>
+      </div>
+
+      <div id="solicitar" hidden style="margin-top:clamp(56px,8vw,96px)">
+        <span class="eyebrow">Solicitar reserva · {{NOME}}</span>
+        <h3 style="margin-bottom:2rem">Envie seus dados e o anfitrião retorna com a confirmação e os valores.</h3>
+        <form class="form" id="reserva-form" name="reserva" method="POST" data-netlify="true" netlify-honeypot="bot-field" action="../../obrigado/index.html">
+          <input type="hidden" name="form-name" value="reserva">
+          <input type="hidden" name="chale" value="{{NOME}}">
+          <p class="hp"><label>Não preencha: <input name="bot-field" tabindex="-1" autocomplete="off"></label></p>
+          <div class="field"><label for="r-in">Entrada</label><input id="r-in" name="entrada" type="date" required></div>
+          <div class="field"><label for="r-out">Saída</label><input id="r-out" name="saida" type="date" required></div>
+          <div class="field full"><label for="r-hosp">Hóspedes</label><input id="r-hosp" name="hospedes"></div>
+          <div class="field"><label for="r-nome">Nome</label><input id="r-nome" name="nome" required autocomplete="name"></div>
+          <div class="field"><label for="r-tel">WhatsApp / telefone</label><input id="r-tel" name="telefone" type="tel" required autocomplete="tel"></div>
+          <div class="field full"><label for="r-email">E-mail</label><input id="r-email" name="email" type="email" required autocomplete="email"></div>
+          <div class="field full"><label for="r-msg">Observações</label><textarea id="r-msg" name="mensagem" placeholder="Ocasião especial, horário de chegada, dúvidas..."></textarea></div>
+          <div class="full form__actions">
+            <button class="btn btn--solid" type="submit">Enviar solicitação</button>
+            <button class="btn btn--light" type="button" data-form-wa>Enviar pelo WhatsApp</button>
+          </div>
+          <p class="full form__status" role="status" aria-live="polite"></p>
+          <p class="full note">Esta é uma solicitação. A reserva só fica confirmada depois do retorno do anfitrião.</p>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <span class="eyebrow">Outras hospedagens</span>
+      <h2>Continue <em>explorando.</em></h2>
+      <div class="others" id="others"></div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="site-footer__grid">
+      <div>
+        <img src="../../assets/img/logo.png" alt="Alpes Canela" loading="lazy" width="150">
+        <p class="muted" style="max-width:24em">No meio do mato, perto de tudo, longe do estresse. Chalés e lofts em Canela, Serra Gaúcha.</p>
+      </div>
+      <div>
+        <h4>Hospedagens</h4>
+        <ul><li><a href="../../chales/family/index.html">Chalé Family</a></li><li><a href="../../chales/loft-white/index.html">Loft White</a></li><li><a href="../../chales/loft-wood/index.html">Loft Wood</a></li></ul>
+      </div>
+      <div>
+        <h4>Explore</h4>
+        <ul><li><a href="../../index.html#experiencia">A experiência</a></li><li><a href="../../index.html#natureza">Fauna e flora</a></li><li><a href="../../conheca-canela/index.html">Conheça Canela</a></li><li><a href="../../index.html#entorno">Localização</a></li></ul>
+      </div>
+      <div>
+        <h4>Fale com a gente</h4>
+        <ul><li><a href="#" data-wa="">WhatsApp</a></li><li><a href="#" data-ig>Instagram</a></li><li><a href="../../index.html#contato">Formulário de contato</a></li></ul>
+      </div>
+    </div>
+    <div class="site-footer__base"><span>© <span id="year"></span> Alpes Canela · Canela, RS</span><span>Reservas confirmadas somente pelo anfitrião.</span></div>
+  </div>
+</footer>
+
+<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Galeria de fotos">
+  <button class="lb-close" type="button" aria-label="Fechar">×</button>
+  <button class="lb-prev" type="button" aria-label="Foto anterior">‹</button>
+  <figure><img src="" alt=""><figcaption></figcaption></figure>
+  <button class="lb-next" type="button" aria-label="Próxima foto">›</button>
+</div>
+</body>
+</html>
