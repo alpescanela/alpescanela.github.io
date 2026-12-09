@@ -637,3 +637,50 @@ dialog.picker::backdrop { background: rgba(18, 26, 20, .6); backdrop-filter: blu
 .stay-reels { margin-top: clamp(48px, 7vw, 88px); }
 .stay-reels__list { display: flex; flex-wrap: wrap; gap: 24px; margin-top: 16px; }
 .stay-reels__list .reel-embed { flex: 0 1 360px; }
+/* preço nos cards de hospedagem */
+.stay__price { margin: -1rem 0 2rem; font-size: .95rem; color: var(--muted); }
+.stay__price strong { font-family: var(--serif); font-weight: 500; font-size: 1.6rem; color: var(--forest); margin-right: .2em; }
+
+/* faixas de chamada para o WhatsApp */
+.cta-strip { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 18px 32px; margin-top: clamp(48px, 7vw, 88px); padding: clamp(22px, 3vw, 32px) clamp(22px, 4vw, 40px); border: 1px solid rgba(0,0,0,.1); border-radius: 18px; background: rgba(255,255,255,.5); }
+.cta-strip p { margin: 0; max-width: 38em; }
+.cta-strip p strong { font-family: var(--serif); font-weight: 500; font-size: 1.35rem; display: block; margin-bottom: .2rem; }
+.cta-strip--center { justify-content: center; text-align: center; flex-direction: column; }
+.poi-more button { color: var(--wood); font-size: .9rem; text-decoration: underline; text-underline-offset: 3px; }
+
+/* celular: página mais curta ---------------------------------------------- */
+@media (max-width: 700px) {
+  /* cards deslizáveis no lugar de listas longas */
+  .manifesto__cols, .species, .seasons, .reviews-summary {
+    display: flex; flex-wrap: nowrap; overflow-x: auto; scroll-snap-type: x mandatory; gap: 16px;
+    margin-left: calc(var(--gutter) * -1); margin-right: calc(var(--gutter) * -1); padding: 0 var(--gutter) 10px; scroll-padding-inline: var(--gutter); justify-content: flex-start; scrollbar-width: none;
+  }
+  .manifesto__cols::-webkit-scrollbar, .species::-webkit-scrollbar, .seasons::-webkit-scrollbar, .reviews-summary::-webkit-scrollbar { display: none; }
+  .manifesto__cols > *, .species > *, .seasons > *, .reviews-summary > * { flex: 0 0 82%; scroll-snap-align: start; }
+  .seasons { border-top: 0; }
+  .seasons > div { padding: 20px; border: 1px solid var(--line); }
+  .rating { max-width: none; padding: 18px; }
+  .rating__score { font-size: 2.8rem; }
+  .species { margin-top: 48px; }
+  .seasons { margin-top: 40px; }
+  .nature__photos img:last-child { margin-bottom: 0; }
+  .nature__photos img:first-child, .nature__photos img:last-child { aspect-ratio: 1; }
+
+  /* hospedagens mais compactas */
+  .stay__media { aspect-ratio: 4 / 3; }
+  .stay__body > .muted { display: none; }
+  .stay__body .placa { margin-bottom: 1rem; }
+  .stay__tags { margin: 1rem 0 1.6rem; }
+  .stay__price { margin: -.4rem 0 1.4rem; }
+
+  /* experiência: foto menor e momentos mais enxutos */
+  .experience__photo { height: 42vh; }
+  .moments { margin-top: 28px; }
+  .moments li { padding: 12px 0; grid-template-columns: 38px 1fr; }
+  .moments strong { font-size: 1.25rem; }
+  .moments span { font-size: .88rem; }
+
+  .cta-strip { flex-direction: column; align-items: stretch; text-align: center; }
+  .cta-strip .btn { justify-content: center; }
+  .reviews { gap: 36px; }
+}

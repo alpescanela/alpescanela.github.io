@@ -187,11 +187,20 @@
         '<p class="chamada">' + esc(c.chamada) + "</p>" +
         '<p class="muted">' + esc(c.resumo) + "</p>" +
         '<ul class="stay__tags">' + tags + "</ul>" +
+        stayPrice(c) +
         '<div class="stay__actions"><a class="btn btn--dark" href="' + url + '">Conhecer o ' + esc(c.nome) + "</a>" +
-        '<a class="link-arrow" href="' + url + '#disponibilidade">Ver datas</a></div>' +
+        '<a class="link-arrow" href="' + url + '#disponibilidade">Consultar preço e datas</a></div>' +
         "</div></article>";
     }).join("");
     reveals();
+  }
+  function stayPrice(c) {
+    var p = (c.preco || {}).aPartirDe, bits = [];
+    if (c.capacidade) bits.push("até " + esc(c.capacidade) + " pessoas");
+    if (c.minimoNoites) bits.push("mínimo " + esc(c.minimoNoites) + " noites");
+    if (!p && !bits.length) return "";
+    return '<p class="stay__price">' + (p ? "<strong>R$ " + esc(p) + "</strong> a diária" : "Valores sob consulta") +
+      (bits.length ? '<span> · ' + bits.join(" · ") + "</span>" : "") + "</p>";
   }
   function renderLareira(list) {
     var li = $("#moment-lareira");
@@ -285,7 +294,7 @@
         "<span>" + esc(d.nome) + (d.chale ? " · " + esc(d.chale) : "") + (d.origem ? " · " + esc(d.origem) : "") + (d.data ? " · " + esc(d.data) : "") + "</span></figcaption></figure>";
     }).join("");
     observeNew(box);
-    var LIMIT = 6, figs = $all(".review", box);
+    var LIMIT = window.innerWidth < 700 ? 3 : 6, figs = $all(".review", box);
     if (figs.length > LIMIT) {
       figs.slice(LIMIT).forEach(function (f) { f.hidden = true; });
       box.insertAdjacentHTML("afterend", '<div class="reviews-more"><button type="button" class="btn btn--dark">Mostrar mais avaliações (' + (figs.length - LIMIT) + ")</button></div>");
@@ -305,7 +314,14 @@
     var home = hasCoords(cfg.localizacao) ? cfg.localizacao : null;
     var pts = (data.pontos || []).filter(function (p) { return typeof p.lat === "number" && typeof p.lng === "number"; });
 
-    var map = L.map(el, { scrollWheelZoom: false, attributionControl: true });
+    var map = L.map(el, { scrollWheelZoom: false, attributionControl: true, zoomControl: false });
+    L.control.zoom({ zoomInTitle: "Aproximar o mapa", zoomOutTitle: "Afastar o mapa" }).addTo(map);
+    // botões de zoom: o Leaflet usa <a href="#">; viram botões de verdade para leitores de tela e teclado
+    $all(".leaflet-control-zoom a", el).forEach(function (a) {
+      a.setAttribute("role", "button");
+      a.setAttribute("aria-label", a.title);
+      a.addEventListener("keydown", function (e) { if (e.key === " ") { e.preventDefault(); a.click(); } });
+    });
     L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {
       maxZoom: 18, attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'
     }).addTo(map);
@@ -337,7 +353,7 @@
     var filt = $("#poi-filters"), list = $("#poi-list");
     if (!filt || !list) return;
     var cats = ["todos"].concat(Object.keys(CAT).filter(function (c) { return pts.some(function (p) { return p.categoria === c; }); }));
-    var current = "todos";
+    var current = "todos", expanded = false, SHORT = 5;
     filt.innerHTML = cats.map(function (c) {
       return '<button type="button" data-cat="' + c + '" aria-pressed="' + (c === current) + '">' + (c === "todos" ? "Todos" : CAT[c]) + "</button>";
     }).join("");
@@ -346,11 +362,14 @@
       markers.forEach(function (m) { if (shown.indexOf(m) >= 0) m.addTo(map); else map.removeLayer(m); });
       var sorted = shown.slice().sort(function (a, b) { return (a._p._dist || 0) - (b._p._dist || 0); });
       if (!home) sorted = shown;
-      list.innerHTML = sorted.map(function (m, i) {
+      // no celular, a lista começa curta
+      var cut = !expanded && window.innerWidth < 700 && sorted.length > SHORT;
+      var visible = cut ? sorted.slice(0, SHORT) : sorted;
+      list.innerHTML = visible.map(function (m, i) {
         var p = m._p;
         return '<li><button type="button" data-i="' + markers.indexOf(m) + '"><strong>' + esc(p.nome) + '</strong><span class="poi-meta">' + esc(CAT[p.categoria] || "") + " · " + esc(p.cidade || "") + "</span>" +
           (p._dist != null ? '<span class="poi-dist">≈ ' + p._dist.toFixed(1).replace(".", ",") + " km</span>" : "") + "</button></li>";
-      }).join("");
+      }).join("") + (cut ? '<li class="poi-more"><button type="button" data-more>Ver todos os ' + sorted.length + " pontos</button></li>" : "");
     }
     filt.addEventListener("click", function (e) {
       var b = e.target.closest("button"); if (!b) return;
@@ -360,6 +379,7 @@
     });
     list.addEventListener("click", function (e) {
       var b = e.target.closest("button"); if (!b) return;
+      if (b.hasAttribute("data-more")) { expanded = true; draw(); return; }
       var m = markers[+b.getAttribute("data-i")];
       map.setView(m.getLatLng(), 15); m.openPopup();
       if (window.innerWidth < 900) el.scrollIntoView({ behavior: "smooth", block: "center" });
@@ -400,18 +420,38 @@
     if (v("mensagem")) lines.push(v("mensagem"));
     return lines.join("\n");
   }
+  // O formulário só envia por e-mail quando o site está na Netlify (config "envioFormulario": "netlify").
+  // No GitHub Pages ele abre o WhatsApp com a mensagem pronta.
+  function formMode(cfg) { return cfg.envioFormulario === "netlify" ? "netlify" : "whatsapp"; }
+  function openWhatsApp(url) {
+    var w = window.open(url, "_blank", "noopener");
+    if (!w) location.href = url;
+  }
   function forms(cfg) {
+    var mode = formMode(cfg);
     $all("form[data-netlify]").forEach(function (form) {
       var status = $(".form__status", form);
       var waBtn = $("[data-form-wa]", form);
-      if (waBtn) waBtn.addEventListener("click", function () {
-        window.open(waLink(cfg, formToMessage(form)), "_blank", "noopener");
-      });
+      var submit = $("[type=submit]", form);
+      if (mode === "whatsapp") {
+        if (waBtn) waBtn.remove();
+        waBtn = null;
+        submit.className = "btn btn--wa";
+        submit.textContent = "Enviar pelo WhatsApp";
+        $all("input[type=email], input[type=tel]", form).forEach(function (i) { i.required = false; i.closest(".field").hidden = true; });
+      }
+      if (waBtn) waBtn.addEventListener("click", function () { openWhatsApp(waLink(cfg, formToMessage(form))); });
       form.addEventListener("submit", function (e) {
         e.preventDefault();
         var e1 = form.elements.entrada, s1 = form.elements.saida;
         if (e1 && s1 && e1.value && s1.value && s1.value <= e1.value) {
           status.className = "form__status err"; status.textContent = "A data de saída precisa ser depois da data de entrada."; return;
+        }
+        if (mode === "whatsapp") {
+          openWhatsApp(waLink(cfg, formToMessage(form)));
+          status.className = "form__status ok";
+          status.textContent = "Abrimos o WhatsApp com a sua mensagem pronta. É só tocar em enviar. Lembre: é uma consulta, e não uma reserva confirmada.";
+          return;
         }
         var btn = $("[type=submit]", form); btn.disabled = true;
         status.className = "form__status"; status.textContent = "Enviando…";

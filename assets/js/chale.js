@@ -242,6 +242,7 @@
 
     var link = AC.safeUrl(c.linkReserva);
     if (link) { reserve.href = link; reserve.target = "_blank"; reserve.rel = "noopener"; reserve.textContent = "Reservar agora"; }
+    else if (cfg.envioFormulario !== "netlify") reserve.hidden = true; // sem envio por e-mail, o WhatsApp é o caminho
     else reserve.addEventListener("click", function (e) {
       e.preventDefault();
       var box = $("#solicitar"); box.hidden = false;

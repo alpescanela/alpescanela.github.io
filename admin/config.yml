@@ -169,6 +169,7 @@ collections:
           - { name: googleMapsLink, label: "Link do Google Maps da propriedade", required: false }
           - { name: googleAvaliacoesLink, label: "Link das avaliações no Google", required: false }
           - { name: airbnbPerfilLink, label: "Link do anúncio/perfil no Airbnb", required: false }
+          - { name: envioFormulario, label: "Formulário de contato envia por", widget: select, required: false, options: [ { label: "WhatsApp (GitHub Pages)", value: "whatsapp" }, { label: "E-mail via Netlify Forms (só se o site estiver na Netlify)", value: "netlify" } ] }
           - { name: checkin, label: "Check-in (ex.: a partir das 15h ou Flexível, a combinar)", required: false }
           - { name: checkout, label: "Horário de check-out (ex.: até as 11h)", required: false }
           - { name: heroVideo, label: "Vídeo do topo da página inicial (arquivo .mp4, opcional)", widget: file, required: false }
