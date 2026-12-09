@@ -223,13 +223,27 @@
     if (!box) return;
     var items = (data.itens || []).filter(function (i) { return /instagram\.com\/(reel|p|tv)\//i.test(i.url || ""); });
     if (!items.length) return; // mantém a galeria de fotos já presente no HTML
-    box.innerHTML = items.map(function (i) {
-      var u = String(i.url).split("?")[0];
-      return '<blockquote class="instagram-media" data-instgrm-permalink="' + esc(u) + '?utm_source=ig_embed" data-instgrm-version="14" style="background:#fff;border:0;margin:0;max-width:540px;min-width:260px;width:100%">' +
-        '<a href="' + esc(u) + '" target="_blank" rel="noopener">' + esc(i.legenda || "Ver no Instagram") + "</a></blockquote>";
-    }).join("");
+    // os vídeos entram primeiro; as fotos completam a faixa até 4 itens
+    var tiles = $all(".reel-tile", box);
+    box.innerHTML = items.map(igEmbed).join("");
+    tiles.slice(0, Math.max(0, 4 - items.length)).forEach(function (t) { box.appendChild(t); });
+    loadIgScript();
+  }
+  function reelUrl(url) {
+    var m = String(url || "").match(/instagram\.com\/(reel|p|tv)\/([A-Za-z0-9_-]+)/i);
+    return m ? "https://www.instagram.com/" + m[1].toLowerCase() + "/" + m[2] + "/" : "";
+  }
+  function igEmbed(i) {
+    var u = reelUrl(i.url);
+    if (!u) return "";
+    return '<div class="reel-embed"><blockquote class="instagram-media" data-instgrm-permalink="' + esc(u) + '?utm_source=ig_embed" data-instgrm-version="14" style="background:#fff;border:0;margin:0;max-width:540px;min-width:260px;width:100%">' +
+      '<a href="' + esc(u) + '" target="_blank" rel="noopener">' + esc(i.legenda || "Ver no Instagram") + "</a></blockquote></div>";
+  }
+  function loadIgScript() {
+    if (window.instgrm && window.instgrm.Embeds) { window.instgrm.Embeds.process(); return; }
+    if ($("#ig-embed-js")) return;
     var s = document.createElement("script");
-    s.async = true; s.src = "https://www.instagram.com/embed.js";
+    s.id = "ig-embed-js"; s.async = true; s.src = "https://www.instagram.com/embed.js";
     document.body.appendChild(s);
   }
 
@@ -422,7 +436,7 @@
 
   /* ---------- inicialização ---------- */
   var ready = getJSON("/content/config.json").catch(function () { return {}; });
-  window.AC = { getJSON: getJSON, esc: esc, safeUrl: safeUrl, waLink: waLink, fmtDate: fmtDate, placa: placa, loadChales: loadChales, config: ready, reveals: reveals, $: $, $all: $all, CHALES: CHALES };
+  window.AC = { getJSON: getJSON, esc: esc, safeUrl: safeUrl, waLink: waLink, fmtDate: fmtDate, placa: placa, loadChales: loadChales, config: ready, reveals: reveals, $: $, $all: $all, CHALES: CHALES, igEmbed: igEmbed, loadIgScript: loadIgScript };
 
   document.addEventListener("DOMContentLoaded", function () {
     header(); reveals(); picker();

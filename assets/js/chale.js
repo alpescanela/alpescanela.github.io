@@ -264,6 +264,15 @@
         render(c, cfg, r[2]);
         booking(c, cfg, r[3]);
         AC.reveals();
+        // vídeos do Instagram marcados para este chalé
+        AC.getJSON("/content/reels.json").then(function (d) {
+          var mine = (d.itens || []).filter(function (i) { return i.chale === slug; });
+          var html = mine.map(AC.igEmbed).join("");
+          if (!html) return;
+          $("#stay-reels-list").innerHTML = html;
+          $("#stay-reels").hidden = false;
+          AC.loadIgScript();
+        }).catch(function () {});
       })
       .catch(function (err) {
         console.error(err);

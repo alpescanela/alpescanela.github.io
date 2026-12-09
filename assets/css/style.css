@@ -632,3 +632,8 @@ dialog.picker::backdrop { background: rgba(18, 26, 20, .6); backdrop-filter: blu
 .review--long blockquote { font-size: 1.15rem; line-height: 1.5; }
 
 .reviews-more { text-align: center; margin-top: clamp(32px, 5vw, 56px); }
+.reel-embed { min-width: 260px; }
+.reel-embed .instagram-media { min-width: 260px !important; margin: 0 !important; border-radius: 12px !important; overflow: hidden; }
+.stay-reels { margin-top: clamp(48px, 7vw, 88px); }
+.stay-reels__list { display: flex; flex-wrap: wrap; gap: 24px; margin-top: 16px; }
+.stay-reels__list .reel-embed { flex: 0 1 360px; }

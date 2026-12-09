@@ -186,6 +186,7 @@ collections:
             widget: list
             fields:
               - { name: url, label: "Link do Reel ou post" }
+              - { name: chale, label: "Mostrar também na página do chalé", widget: select, required: false, options: [ { label: "Chalé Family", value: "family" }, { label: "Loft White", value: "loft-white" }, { label: "Loft Wood", value: "loft-wood" } ] }
               - { name: legenda, label: "Legenda curta", required: false }
 
       - name: depoimentos
