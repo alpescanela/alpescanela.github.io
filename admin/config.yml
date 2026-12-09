@@ -6,7 +6,7 @@
 
 backend:
   name: github
-  repo: danielbruzacaferreira-cell/alpes-canela
+  repo: alpescanela/alpescanela.github.io
   branch: main
   commit_messages:
     update: "Painel: atualiza {{collection}} “{{slug}}”"

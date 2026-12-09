@@ -12,8 +12,8 @@ Abra http://localhost:8080. No computador, os formulários e a sincronização i
 
 ## Site no ar (GitHub Pages)
 
-- Endereço: https://danielbruzacaferreira-cell.github.io/alpes-canela/
-- Repositório: https://github.com/danielbruzacaferreira-cell/alpes-canela
+- Endereço: https://alpescanela.github.io/
+- Repositório: https://github.com/alpescanela/alpescanela.github.io
 
 Para atualizar, salve as alterações e rode:
 

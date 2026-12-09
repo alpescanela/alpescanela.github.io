@@ -3,4 +3,4 @@ Allow: /
 Disallow: /admin/
 Disallow: /obrigado/
 # Quando o domínio estiver definido, acrescente a linha:
-# Sitemap: https://SEU-DOMINIO/sitemap.xml
+Sitemap: https://alpescanela.github.io/sitemap.xml
