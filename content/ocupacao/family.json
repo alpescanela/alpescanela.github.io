@@ -1,9 +1,25 @@
 {
   "chale": "family",
-  "sincronizado": false,
+  "sincronizado": true,
   "fontes": {
-    "airbnb": "não configurado",
+    "airbnb": "ok",
     "booking": "não configurado"
   },
-  "bloqueios": []
+  "bloqueios": [
+    {
+      "inicio": "2026-12-11",
+      "fim": "2026-12-13",
+      "origem": "airbnb"
+    },
+    {
+      "inicio": "2026-12-24",
+      "fim": "2026-12-27",
+      "origem": "airbnb"
+    },
+    {
+      "inicio": "2027-01-04",
+      "fim": "2027-01-08",
+      "origem": "airbnb"
+    }
+  ]
 }
