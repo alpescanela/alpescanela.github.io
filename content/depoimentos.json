@@ -1,6 +1,18 @@
 {
     "resumos":  [
                     {
+                        "chale":  "Chalé Family",
+                        "origem":  "Airbnb",
+                        "nota":  "4,94",
+                        "total":  63,
+                        "selos":  [
+                                      "Preferido dos hóspedes · top 10% do Airbnb",
+                                      "Anfitrião Superhost",
+                                      "Nota 5,0 em exatidão do anúncio e comunicação"
+                                  ],
+                        "link":  "https://www.airbnb.com.br/rooms/1207388256800136081"
+                    },
+                    {
                         "chale":  "Loft White",
                         "origem":  "Airbnb",
                         "nota":  "4,96",
@@ -35,12 +47,28 @@
                       "data":  "dezembro de 2026"
                   },
                   {
+                      "nome":  "Pedro",
+                      "texto":  "A acomodação é perfeita. Fomos em dois casais e para nós funcionou perfeitamente. O ambiente é aconchegante, perfeito e muito bem localizado. Valeu a pena!",
+                      "nota":  5,
+                      "chale":  "Chalé Family",
+                      "origem":  "Airbnb",
+                      "data":  "novembro de 2026"
+                  },
+                  {
                       "nome":  "Evelyn",
                       "texto":  "Foi uma das melhores experiências que já tive até o momento, amei muito o lugar! É aconchegante, barulho da natureza que acalma e vale cada centavo investido neste lugar. Apenas reservem sua estadia que vocês não vão se arrepender. Não dá vontade de ir embora!",
                       "nota":  5,
                       "chale":  "Loft White",
                       "origem":  "Airbnb",
                       "data":  "novembro de 2026"
+                  },
+                  {
+                      "nome":  "Samuel",
+                      "texto":  "Estadia incrível, um local de paz e tranquilidade, extremamente confortável e aconchegante. O anfitrião descreve com clareza tudo sobre o local e seus arredores. Impecável!",
+                      "nota":  5,
+                      "chale":  "Chalé Family",
+                      "origem":  "Airbnb",
+                      "data":  "setembro de 2026"
                   },
                   {
                       "nome":  "Manu",
@@ -59,6 +87,14 @@
                       "data":  "outubro de 2026"
                   },
                   {
+                      "nome":  "Lara",
+                      "texto":  "Eu e meu noivo adoramos a estadia! Lugar muito tranquilo, calmo e seguro. Recomendamos muito para quem quer tranquilidade.",
+                      "nota":  5,
+                      "chale":  "Chalé Family",
+                      "origem":  "Airbnb",
+                      "data":  "agosto de 2026"
+                  },
+                  {
                       "nome":  "Lilian",
                       "texto":  "Tivemos uma excelente estadia de dois dias! O espaço é exatamente como nas fotos, muito limpo, aconchegante e bem localizado. A comunicação com o anfitrião foi rápida e tranquila do início ao fim. Recomendamos muito!",
                       "nota":  5,
@@ -75,6 +111,14 @@
                       "data":  "agosto de 2026"
                   },
                   {
+                      "nome":  "Isadora",
+                      "texto":  "Amamos demais! Hospedagem incrível.",
+                      "nota":  5,
+                      "chale":  "Chalé Family",
+                      "origem":  "Airbnb",
+                      "data":  "novembro de 2026"
+                  },
+                  {
                       "nome":  "Kelly",
                       "texto":  "Amei meu fim de semana: casa limpa, lugar tranquilo e perto do centro. Valeu super a pena.",
                       "nota":  5,
@@ -89,6 +133,14 @@
                       "chale":  "Loft White",
                       "origem":  "Airbnb",
                       "data":  "novembro de 2026"
+                  },
+                  {
+                      "nome":  "Guilherme",
+                      "texto":  "Lugar super agradável, limpo e organizado. Recomendo!",
+                      "nota":  5,
+                      "chale":  "Chalé Family",
+                      "origem":  "Airbnb",
+                      "data":  "outubro de 2026"
                   },
                   {
                       "nome":  "Sibelle",

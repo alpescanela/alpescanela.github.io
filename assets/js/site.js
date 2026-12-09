@@ -271,6 +271,16 @@
         "<span>" + esc(d.nome) + (d.chale ? " · " + esc(d.chale) : "") + (d.origem ? " · " + esc(d.origem) : "") + (d.data ? " · " + esc(d.data) : "") + "</span></figcaption></figure>";
     }).join("");
     observeNew(box);
+    var LIMIT = 6, figs = $all(".review", box);
+    if (figs.length > LIMIT) {
+      figs.slice(LIMIT).forEach(function (f) { f.hidden = true; });
+      box.insertAdjacentHTML("afterend", '<div class="reviews-more"><button type="button" class="btn btn--dark">Mostrar mais avaliações (' + (figs.length - LIMIT) + ")</button></div>");
+      var more = box.nextElementSibling;
+      $("button", more).addEventListener("click", function () {
+        figs.forEach(function (f) { f.hidden = false; f.classList.add("is-in"); });
+        more.remove();
+      });
+    }
   }
 
   /* ---------- mapa do entorno ---------- */
