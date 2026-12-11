@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <script>window.AC_ROOT="../../";</script>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Gerar cobrança | Alpes Canela</title>
+  <meta name="description" content="Ferramenta do anfitrião para gerar o link de pagamento por Pix.">
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#1c261e">
+  <link rel="icon" type="image/png" href="../../assets/img/favicon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../assets/css/style.css">
+  <script src="../../assets/js/site.js" defer></script>
+  <script src="../../assets/js/vendor/qrcode.js" defer></script>
+  <script src="../../assets/js/pagamento.js" defer></script>
+</head>
+<body>
+<a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
+
+<header class="site-header">
+  <div class="wrap site-header__bar">
+    <a class="brand" href="../../index.html" aria-label="Alpes Canela — página inicial">
+      <img class="brand__logo" src="../../assets/img/logo.png" alt="Alpes Canela" width="62" height="52">
+      <span class="brand__word">Alpes Canela<small>Serra Gaúcha</small></span>
+    </a>
+    <button class="menu-toggle" aria-label="Abrir menu" aria-expanded="false" aria-controls="nav"><span></span><span></span></button>
+    <nav class="nav" id="nav" aria-label="Principal">
+      <a href="../../index.html#chales">Chalés</a>
+      <a href="../../index.html#experiencia">Experiência</a>
+      <a href="../../index.html#natureza">Natureza</a>
+      <a href="../../conheca-canela/index.html">Conheça Canela</a>
+      <a href="../../index.html#entorno">Localização</a>
+      <a href="../../index.html#contato">Contato</a>
+      <a class="btn btn--light" href="../../index.html#chales" data-open-picker>Consultar datas</a>
+    </nav>
+  </div>
+</header>
+
+<main id="conteudo">
+  <section class="page-hero page-hero--short">
+    <img src="../../assets/img/loft-vidro-exterior-anoitecer.jpg" alt="Loft do Alpes Canela iluminado ao anoitecer, em meio à mata" fetchpriority="high">
+    <div class="wrap">
+      <nav class="crumbs" aria-label="Você está em"><a href="../../index.html">Início</a> / Gerar cobrança</nav>
+      <span class="eyebrow">Uso do anfitrião</span>
+      <h1>Gerar link de <em>pagamento.</em></h1>
+      <p>Preencha a reserva combinada no WhatsApp. O site monta a mensagem com o link do Pix e o valor total já preenchido.</p>
+    </div>
+  </section>
+  <section class="section">
+    <div class="wrap pay">
+      <form class="form" id="gen" novalidate>
+        <div class="field"><label for="g-chale">Chalé</label><select id="g-chale" name="chale"><option value="family">Chalé Family</option><option value="loft-white">Loft White</option><option value="loft-wood">Loft Wood</option></select></div>
+        <div class="field"><label for="g-nome">Nome do hóspede (opcional)</label><input id="g-nome" name="nome" maxlength="60" autocomplete="off"></div>
+        <div class="field"><label for="g-entrada">Entrada</label><input id="g-entrada" name="entrada" type="date" required></div>
+        <div class="field"><label for="g-saida">Saída</label><input id="g-saida" name="saida" type="date" required></div>
+        <div class="field full"><label><input type="checkbox" name="pet" style="width:auto;margin-right:.5em">Vem com pet (taxa de R$ 48,90 por noite, isenta a partir de 3 noites)</label></div>
+        <div class="field"><label for="g-valor">Valor total (R$)</label><input id="g-valor" name="valor" inputmode="decimal" placeholder="778,00" required><small class="muted" id="gen-sugestao"></small></div>
+        <div class="field"><label for="g-fone">WhatsApp do hóspede (opcional)</label><input id="g-fone" name="fone" inputmode="tel" placeholder="(54) 99999-9999"></div>
+        <div class="full"><button class="btn btn--solid" type="submit">Gerar mensagem com link</button></div>
+      </form>
+      <div class="gen-out" id="gen-out" hidden aria-live="polite"></div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="site-footer__grid">
+      <div>
+        <img src="../../assets/img/logo.png" alt="Alpes Canela" loading="lazy" width="150">
+        <p class="muted" style="max-width:24em">No meio do mato, perto de tudo, longe do estresse. Chalés e lofts em Canela, Serra Gaúcha.</p>
+      </div>
+      <div>
+        <h4>Hospedagens</h4>
+        <ul><li><a href="../../chales/family/index.html">Chalé Family</a></li><li><a href="../../chales/loft-white/index.html">Loft White</a></li><li><a href="../../chales/loft-wood/index.html">Loft Wood</a></li></ul>
+      </div>
+      <div>
+        <h4>Explore</h4>
+        <ul><li><a href="../../index.html#experiencia">A experiência</a></li><li><a href="../../index.html#natureza">Fauna e flora</a></li><li><a href="../../conheca-canela/index.html">Conheça Canela</a></li><li><a href="../../index.html#entorno">Localização</a></li></ul>
+      </div>
+      <div>
+        <h4>Fale com a gente</h4>
+        <ul><li><a href="#" data-wa="">WhatsApp</a></li><li><a href="#" data-ig>Instagram</a></li><li><a href="../../index.html#contato">Formulário de contato</a></li><li><a href="../../pagamento/index.html">Formas de pagamento</a></li></ul>
+      </div>
+    </div>
+    <div class="site-footer__base"><span>© <span id="year"></span> Alpes Canela · Canela, RS</span><span>Reservas confirmadas somente pelo anfitrião.</span></div>
+  </div>
+</footer>
+
+<dialog class="picker" id="picker" aria-labelledby="picker-title">
+  <button class="picker__close" type="button" aria-label="Fechar">×</button>
+  <span class="eyebrow">Consultar disponibilidade</span>
+  <h2 id="picker-title">Qual hospedagem?</h2>
+  <p class="muted">Cada chalé tem o seu próprio calendário.</p>
+  <ul>
+    <li><a href="../../chales/family/index.html#disponibilidade">Chalé Family <span>→</span></a></li>
+    <li><a href="../../chales/loft-white/index.html#disponibilidade">Loft White <span>→</span></a></li>
+    <li><a href="../../chales/loft-wood/index.html#disponibilidade">Loft Wood <span>→</span></a></li>
+  </ul>
+</dialog>
+</body>
+</html>

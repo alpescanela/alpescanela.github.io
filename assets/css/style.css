@@ -686,3 +686,25 @@ dialog.picker::backdrop { background: rgba(18, 26, 20, .6); backdrop-filter: blu
   .cta-strip .btn { justify-content: center; }
   .reviews { gap: 36px; }
 }
+/* ---------- pagamento ---------- */
+.page-hero--short { min-height: 44vh; }
+.pay { max-width: 980px; }
+.pay__total { display: flex; flex-direction: column; gap: .2rem; padding: 1.4rem 1.6rem; border: 1px solid var(--line); border-radius: 14px; background: #fff; margin-bottom: 1.2rem; }
+.pay__total strong { font-family: var(--serif); font-size: clamp(2.2rem, 5vw, 3rem); font-weight: 500; line-height: 1.1; color: var(--forest); }
+.pay__aviso { padding: .9rem 1.1rem; border-left: 3px solid var(--wood); background: var(--sand); border-radius: 0 10px 10px 0; margin: 0 0 1.6rem; }
+.pay__grid { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); gap: 24px; align-items: start; }
+.pay__card { padding: 1.6rem; border: 1px solid var(--line); border-radius: 14px; background: #fff; display: flex; flex-direction: column; gap: 1rem; }
+.pay__card h2 { font-size: 2rem; margin: 0; }
+.pay__card p { margin: 0; }
+.pay__card .btn { justify-content: center; text-align: center; }
+.pay__qr { width: min(100%, 260px); margin: 0 auto; }
+.pay__qr svg { display: block; width: 100%; height: auto; }
+.pay__dados { display: grid; grid-template-columns: 1fr; gap: 0; margin: 0; font-size: .95rem; }
+.pay__dados dt { font-size: .72rem; letter-spacing: .14em; text-transform: uppercase; margin-top: .6rem; }
+.pay__dados dt { color: var(--muted); }
+.pay__dados dd { margin: 0; word-break: break-all; }
+.pay__mini { margin-left: .4rem; padding: .1rem .6rem; font: inherit; font-size: .8rem; border: 1px solid var(--line); border-radius: 999px; background: var(--paper); cursor: pointer; }
+.small { font-size: .9rem; }
+.gen-out { margin-top: 2rem; display: grid; gap: .8rem; }
+.gen-out textarea { width: 100%; font: inherit; font-size: .95rem; padding: 1rem; border: 1px solid var(--line); border-radius: 10px; background: #fff; }
+@media (max-width: 760px) { .pay__grid { grid-template-columns: 1fr; } .form#gen { grid-template-columns: 1fr; } }

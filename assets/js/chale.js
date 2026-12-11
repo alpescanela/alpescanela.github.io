@@ -179,6 +179,9 @@
     if (cfg.checkin) facts.push(["Check-in", esc(cfg.checkin)]);
     if (cfg.checkout) facts.push(["Check-out", esc(cfg.checkout)]);
     if (c.minimoNoites) facts.push(["Estadia mínima", esc(c.minimoNoites) + " noites"]);
+    var pg = cfg.pagamento || {};
+    if (pg.pixChave) facts.push(["Pagamento", "Pix" + (pg.cartao ? " ou cartão de crédito (" + esc(pg.cartao) + ")" : "") +
+      '<br><small class="muted">Valor total, depois da confirmação das datas. <a href="' + (window.AC_ROOT || "") + 'pagamento/index.html">Como pagar</a></small>']);
     var av = c.avaliacao || {};
     if (av.nota && av.total) {
       var avLink = AC.safeUrl(av.link);

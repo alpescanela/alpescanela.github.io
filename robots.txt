@@ -2,5 +2,6 @@ User-agent: *
 Allow: /
 Disallow: /admin/
 Disallow: /obrigado/
-# Quando o domínio estiver definido, acrescente a linha:
+Disallow: /pagamento/gerar/
+
 Sitemap: https://alpescanela.github.io/sitemap.xml

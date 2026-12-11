@@ -10,7 +10,10 @@
   "cidade": "Canela",
   "estado": "RS",
   "cep": "95681-130",
-  "localizacao": { "lat": -29.3812514, "lng": -50.8108394 },
+  "localizacao": {
+    "lat": -29.3812514,
+    "lng": -50.8108394
+  },
   "googleMapsLink": "https://maps.app.goo.gl/sWivatZb2qcRpB9dA",
   "googleAvaliacoesLink": "",
   "airbnbPerfilLink": "https://www.airbnb.com.br/rooms/923655753890053999",
@@ -18,5 +21,14 @@
   "checkin": "Flexível, a combinar",
   "checkout": "Flexível, a combinar",
   "heroVideo": "",
-  "heroImagem": "/assets/img/loft-vidro-exterior-anoitecer.jpg"
+  "heroImagem": "/assets/img/loft-vidro-exterior-anoitecer.jpg",
+  "pagamento": {
+    "pixChave": "4ebb1509-69e3-436f-af49-3fe3d476b879",
+    "pixTipo": "Chave aleatória",
+    "pixTitular": "Daniel Bruzaca Ferreira",
+    "pixBanco": "Banco Inter",
+    "pixCidade": "Canela",
+    "cartao": "Mercado Pago",
+    "aviso": "Pague somente depois que o anfitrião confirmar as datas pelo WhatsApp. O pagamento é do valor total da hospedagem."
+  }
 }
