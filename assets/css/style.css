@@ -708,3 +708,8 @@ dialog.picker::backdrop { background: rgba(18, 26, 20, .6); backdrop-filter: blu
 .gen-out { margin-top: 2rem; display: grid; gap: .8rem; }
 .gen-out textarea { width: 100%; font: inherit; font-size: .95rem; padding: 1rem; border: 1px solid var(--line); border-radius: 10px; background: #fff; }
 @media (max-width: 760px) { .pay__grid { grid-template-columns: 1fr; } .form#gen { grid-template-columns: 1fr; } }
+
+/* evita rolagem lateral no celular (ex.: player do Instagram enquanto carrega) */
+body { overflow-x: clip; }
+.reel-embed { max-width: 100%; }
+.reel-embed .instagram-media { max-width: 100% !important; }
