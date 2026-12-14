@@ -7,11 +7,6 @@
   },
   "bloqueios": [
     {
-      "inicio": "2026-12-11",
-      "fim": "2026-12-13",
-      "origem": "airbnb"
-    },
-    {
       "inicio": "2026-12-24",
       "fim": "2026-12-27",
       "origem": "airbnb"
