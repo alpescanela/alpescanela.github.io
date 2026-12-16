@@ -2,7 +2,7 @@
   "chale": "loft-white",
   "sincronizado": true,
   "fontes": {
-    "airbnb": "ok",
+    "airbnb": "falhou (mantidas as datas da última leitura)",
     "booking": "ok"
   },
   "bloqueios": [
