@@ -3,6 +3,12 @@
 (function () {
   "use strict";
 
+  // Endereço antigo (GitHub Pages): leva para a mesma página no endereço oficial.
+  if (window.location.hostname === "alpescanela.github.io") {
+    window.location.replace("https://alpescanela.pages.dev" + window.location.pathname + window.location.search + window.location.hash);
+    return;
+  }
+
   var CHALES = ["family", "loft-white", "loft-wood"];
   var cache = {};
 

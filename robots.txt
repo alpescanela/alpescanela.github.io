@@ -4,4 +4,4 @@ Disallow: /admin/
 Disallow: /obrigado/
 Disallow: /pagamento/gerar/
 
-Sitemap: https://alpescanela.github.io/sitemap.xml
+Sitemap: https://alpescanela.pages.dev/sitemap.xml

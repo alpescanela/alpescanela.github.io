@@ -10,9 +10,10 @@ powershell -ExecutionPolicy Bypass -File ferramentas\servidor-local.ps1
 
 Abra http://localhost:8080. No computador, a sincronização com Airbnb e Booking não roda: ela roda no GitHub. Os botões de WhatsApp funcionam normalmente.
 
-## Site no ar (GitHub Pages)
+## Site no ar (Cloudflare Pages)
 
-- Endereço: https://alpescanela.github.io/
+- Endereço oficial: https://alpescanela.pages.dev/ (a Cloudflare publica sozinha a cada push na `main`)
+- Endereço antigo: https://alpescanela.github.io/ leva os visitantes para o novo (desvio no começo de `assets/js/site.js`). **Não desligue o GitHub Pages:** o Airbnb e o Booking leem os calendários por ele.
 - Repositório: https://github.com/alpescanela/alpescanela.github.io
 
 Para atualizar, salve as alterações e rode:
@@ -21,7 +22,7 @@ Para atualizar, salve as alterações e rode:
 git add -A; git commit -m "Atualiza o site"; git push
 ```
 
-O GitHub publica sozinho em cerca de 1 minuto.
+A Cloudflare publica sozinha em cerca de 1 minuto.
 
 No GitHub Pages, o formulário envia pelo WhatsApp. O painel `/admin` precisa de um provedor de login (Netlify, abaixo). A sincronização de calendários roda no GitHub Actions e funciona em qualquer hospedagem.
 

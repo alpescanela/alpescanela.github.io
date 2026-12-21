@@ -9,8 +9,9 @@ function Esc([string]$s) { return $s.Replace('&', '&amp;').Replace('<', '&lt;').
 foreach ($slug in 'family', 'loft-white', 'loft-wood') {
   $c = [IO.File]::ReadAllText((Join-Path $root "content\chales\$slug.json"), $utf8) | ConvertFrom-Json
   $img = if ($c.imagemCapa) { $c.imagemCapa } else { '/assets/img/samambaias-xaxim-mata.jpg' }
-  $img = '../../' + $img.TrimStart('/')   # caminho relativo (funciona no GitHub Pages e na Netlify)
-  $html = $tpl.Replace('{{SLUG}}', $slug).Replace('{{NOME}}', (Esc $c.nome)).Replace('{{TITLE}}', (Esc $c.seo.titulo)).Replace('{{DESC}}', (Esc $c.seo.descricao)).Replace('{{OGIMG}}', $img)
+  $og = 'https://alpescanela.pages.dev/' + $img.TrimStart('/')   # endereço completo: a prévia do link no WhatsApp exige
+  $img = '../../' + $img.TrimStart('/')
+  $html = $tpl.Replace('{{SLUG}}', $slug).Replace('{{NOME}}', (Esc $c.nome)).Replace('{{TITLE}}', (Esc $c.seo.titulo)).Replace('{{DESC}}', (Esc $c.seo.descricao)).Replace('{{OGIMG}}', $og).Replace('{{IMG}}', $img)
   $dir = Join-Path $root "chales\$slug"
   New-Item -ItemType Directory -Force $dir | Out-Null
   [IO.File]::WriteAllText((Join-Path $dir 'index.html'), $html, $utf8)
